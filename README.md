@@ -76,3 +76,19 @@ php artisan test
 ```
 
 Mencakup unit test (simplex, kalkulator & konversi AF/DM, presisi, nilai kosong), integration test (LP untuk setiap fase bawaan, diagnosis infeasible, simpan & reproduksi dari snapshot setelah data master diubah, ekspor PDF/Excel, RBAC, validasi data master), serta uji silang solver native terhadap `lp_solve` bila terpasang.
+
+## Data P3UB (Trial and Error Non Ruminansia)
+
+`php artisan db:seed` juga memuat data workbook P3UB (Fakultas Peternakan UB) dari `database/data/p3ub.json`:
+59 bahan pakan (kode `P3-…`, nama berakhiran "(P3UB)") dan 25 kebutuhan unggas (fase berakhiran "(P3UB)").
+Semua nilai berstatus **belum terverifikasi**, as-fed, tanpa BK.
+
+Untuk mengimpor ulang dari workbook (mis. versi yang diperbarui):
+
+```bash
+php artisan p3ub:impor path/ke/P3UB.xlsm                                  # simpan ke database
+php artisan p3ub:impor path/ke/P3UB.xlsm --json=database/data/p3ub.json --tanpa-db   # perbarui data seeder
+```
+
+Aturan normalisasi: angka 0 pada kolom mineral/asam amino bahan ber-PK > 0 dianggap "tidak tersedia";
+kebutuhan "a-b" = rentang min–maks, angka tunggal = minimum.
