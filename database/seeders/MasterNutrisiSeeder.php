@@ -37,6 +37,23 @@ class MasterNutrisiSeeder extends Seeder
             ['MET', 'Metionin', '%', 'Metionin total.'],
             ['NDF', 'Neutral Detergent Fiber', '%', 'Dinding sel.'],
             ['ADF', 'Acid Detergent Fiber', '%', 'Selulosa + lignin.'],
+            // Atribut tambahan (dipakai data P3UB)
+            ['NA', 'Natrium', '%', null],
+            ['K', 'Kalium', '%', null],
+            ['CL', 'Klorin', '%', null],
+            ['MN', 'Mangan', 'ppm', 'mg/kg.'],
+            ['ZN', 'Seng', 'ppm', 'mg/kg.'],
+            ['ARG', 'Arginin', '%', null],
+            ['CYS', 'Sistin', '%', null],
+            ['GLY', 'Glisin', '%', null],
+            ['HIS', 'Histidin', '%', null],
+            ['ILE', 'Isoleusin', '%', null],
+            ['LEU', 'Leusin', '%', null],
+            ['PHE', 'Fenilalanin', '%', null],
+            ['THR', 'Treonin', '%', null],
+            ['TRP', 'Triptofan', '%', null],
+            ['TYR', 'Tirosin', '%', null],
+            ['VAL', 'Valin', '%', null],
         ];
         foreach ($nutrisi as $i => [$kode, $nama, $satuan, $desk]) {
             Nutrisi::updateOrCreate(['kode' => $kode], ['nama' => $nama, 'satuan' => $satuan, 'urutan' => $i + 1, 'deskripsi' => $desk]);

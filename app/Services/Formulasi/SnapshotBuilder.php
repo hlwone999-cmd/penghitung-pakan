@@ -55,8 +55,9 @@ class SnapshotBuilder
                     $refKode[$k->referensi->kode] = true;
                 }
             }
-            if (($nilai['BK'] ?? 0) <= 0) {
-                throw ValidationException::withMessages(['items' => "Bahan {$m->nama} belum memiliki nilai BK; konversi As-Fed/DM tidak dapat dilakukan."]);
+            if (($nilai['BK'] ?? 0) <= 0 && $m->basis !== $ternak->basis_kebutuhan) {
+                // BK hanya wajib bila basis data bahan berbeda dengan basis kebutuhan ternak.
+                throw ValidationException::withMessages(['items' => "Bahan {$m->nama} belum memiliki nilai BK, padahal formulasi ini berbasis ".($ternak->basis_kebutuhan === 'DM' ? 'bahan kering' : 'as-fed').'; konversi tidak dapat dilakukan.']);
             }
             if ($m->referensi) {
                 $refKode[$m->referensi->kode] = true;

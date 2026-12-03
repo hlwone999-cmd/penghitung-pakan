@@ -61,7 +61,7 @@ class FormulasiController extends Controller
                 ->map(fn ($b) => [
                     'id' => $b->id, 'kode' => $b->kode, 'nama' => $b->nama, 'kategori' => $b->kategori?->kode, 'kategori_nama' => $b->kategori?->nama,
                     'harga' => (float) $b->harga_per_kg, 'min' => (float) $b->batas_min_default, 'max' => (float) $b->batas_maks_default,
-                    'basis' => $b->basis, 'verif' => ! $b->punyaDataBelumTerverifikasi(),
+                    'basis' => $b->basis, 'sumber' => $b->sumber, 'verif' => ! $b->punyaDataBelumTerverifikasi(),
                     'ringkas' => ['BK' => $b->nilai('BK'), 'PK' => $b->nilai('PK'), 'EM' => $b->nilai('EM'), 'TDN' => $b->nilai('TDN')],
                 ])->values(),
             'nutrisi' => Nutrisi::urut()->get(['id', 'kode', 'nama', 'satuan']),

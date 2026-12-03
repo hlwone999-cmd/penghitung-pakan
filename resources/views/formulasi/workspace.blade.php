@@ -99,6 +99,10 @@ $config = [
                         <option value="">Semua kategori</option>
                         <template x-for="k in kategoriList" :key="k.id"><option :value="k.kode" x-text="k.nama"></option></template>
                     </select>
+                    <select class="input sm:w-44" x-model="filterSumber" title="Filter sumber data">
+                        <option value="">Semua sumber</option>
+                        <template x-for="s in sumberList" :key="s"><option :value="s" x-text="s"></option></template>
+                    </select>
                 </div>
                 <div class="max-h-[430px] overflow-auto rounded-lg border border-stone-200">
                     <table class="table-std">

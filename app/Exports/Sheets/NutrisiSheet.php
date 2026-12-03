@@ -28,7 +28,7 @@ class NutrisiSheet extends BaseSheet implements WithCharts
             $rows[] = [
                 $n['kode'], $n['nama'], $n['satuan'], $n['nilai'], $n['nilai_af'], $n['nilai_bk'], $n['total'], $n['satuan_total'],
                 $n['min'], $n['max'], $n['status'] ?? '-', $n['selisih'],
-                $n['min'] ? round($n['nilai'] / $n['min'] * 100, 2) : null,
+                $n['min'] && $n['nilai'] !== null ? round($n['nilai'] / $n['min'] * 100, 2) : null,
             ];
             $this->jumlahBaris++;
         }

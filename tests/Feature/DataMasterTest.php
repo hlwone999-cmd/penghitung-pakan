@@ -49,11 +49,15 @@ class DataMasterTest extends TestCase
         $this->assertDatabaseHas('audit_logs', ['model_type' => 'BahanPakan', 'aksi' => 'dibuat', 'user_id' => $user->id]);
     }
 
-    public function test_bk_wajib_diisi(): void
+    public function test_bk_wajib_untuk_basis_dm_dan_opsional_untuk_as_fed(): void
     {
         $user = User::where('email', 'nutrisionis@feedformulation.test')->first();
-        $this->actingAs($user)->post(route('bahan.store'), $this->payload(['PK' => 20]))->assertSessionHasErrors();
+        $this->actingAs($user)->post(route('bahan.store'), ['basis' => 'DM'] + $this->payload(['PK' => 20]))->assertSessionHasErrors();
         $this->assertDatabaseMissing('bahan_pakan', ['kode' => 'UJI-01']);
+
+        // Data as-fed tanpa BK (seperti tabel P3UB) boleh disimpan.
+        $this->actingAs($user)->post(route('bahan.store'), $this->payload(['PK' => 20]))->assertSessionHasNoErrors();
+        $this->assertNull(BahanPakan::where('kode', 'UJI-01')->firstOrFail()->load('komposisi.nutrisi')->nilai('BK'));
     }
 
     public function test_kebutuhan_wajib_bersumber_dan_min_tidak_melebihi_maks(): void

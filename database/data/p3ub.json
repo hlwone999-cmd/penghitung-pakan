@@ -1,0 +1,3604 @@
+{
+    "sumber": "p3ub.xlsm",
+    "bahan": [
+        {
+            "kode": "P3-E01",
+            "nama": "Bekatul (P3UB)",
+            "nama_asli": "BEKATUL",
+            "kategori": "energi",
+            "harga": 3500.0,
+            "nilai": {
+                "EM": 2860.0,
+                "PK": 10.0,
+                "LK": 7.0,
+                "SK": 5.0,
+                "CA": 0.04,
+                "P": 0.16,
+                "NA": 0.07,
+                "K": 1.1,
+                "CL": 0.07,
+                "MN": 18.0,
+                "ZN": 15.0,
+                "ARG": 1.3,
+                "CYS": 0.37,
+                "GLY": 0.74,
+                "HIS": 0.52,
+                "ILE": 0.56,
+                "LEU": 1.1,
+                "LYS": 0.71,
+                "MET": 0.27,
+                "PHE": 0.71,
+                "THR": 0.57,
+                "TRP": 0.09,
+                "TYR": 0.63,
+                "VAL": 0.84
+            }
+        },
+        {
+            "kode": "P3-E02",
+            "nama": "Beras Pecah Kulit (P3UB)",
+            "nama_asli": "BERAS PECAH KULIT",
+            "kategori": "energi",
+            "harga": 3500.0,
+            "nilai": {
+                "EM": 2660.0,
+                "PK": 8.0,
+                "LK": 1.7,
+                "SK": 9.0,
+                "CA": 0.09,
+                "P": 0.04,
+                "NA": 0.06,
+                "K": 0.5,
+                "CL": 0.09,
+                "MN": 18.0,
+                "ZN": 15.0,
+                "ARG": 0.7,
+                "CYS": 0.1,
+                "GLY": 0.8,
+                "HIS": 0.18,
+                "ILE": 0.38,
+                "LEU": 0.6,
+                "LYS": 0.3,
+                "MET": 0.17,
+                "PHE": 0.37,
+                "THR": 0.31,
+                "TRP": 0.1,
+                "TYR": 0.6,
+                "VAL": 0.51
+            }
+        },
+        {
+            "kode": "P3-E03",
+            "nama": "Beras Putih (P3UB)",
+            "nama_asli": "BERAS PUTIH",
+            "kategori": "energi",
+            "harga": 5000.0,
+            "nilai": {
+                "EM": 3100.0,
+                "PK": 7.5,
+                "LK": 0.4,
+                "SK": 0.4,
+                "CA": 0.03,
+                "P": 0.01,
+                "NA": 0.03,
+                "K": 0.13,
+                "CL": 0.06,
+                "MN": 11.0,
+                "ZN": 2.0,
+                "ARG": 0.36,
+                "CYS": 0.09,
+                "GLY": 0.7,
+                "HIS": 0.18,
+                "ILE": 0.45,
+                "LEU": 0.71,
+                "LYS": 0.27,
+                "MET": 0.17,
+                "PHE": 0.53,
+                "THR": 0.36,
+                "TRP": 0.09,
+                "TYR": 0.62,
+                "VAL": 0.53
+            }
+        },
+        {
+            "kode": "P3-E04",
+            "nama": "Dedak Halus (P3UB)",
+            "nama_asli": "DEDAK HALUS",
+            "kategori": "energi",
+            "harga": 3000.0,
+            "nilai": {
+                "EM": 2250.0,
+                "PK": 8.0,
+                "LK": 8.0,
+                "SK": 12.0,
+                "CA": 0.12,
+                "P": 0.21,
+                "NA": 0.07,
+                "K": 1.7,
+                "CL": 0.07,
+                "MN": 200.0,
+                "ZN": 30.0,
+                "ARG": 1.4,
+                "CYS": 0.4,
+                "GLY": 0.8,
+                "HIS": 0.56,
+                "ILE": 0.61,
+                "LEU": 1.2,
+                "LYS": 0.77,
+                "MET": 0.29,
+                "PHE": 0.76,
+                "THR": 0.62,
+                "TRP": 0.1,
+                "TYR": 0.68,
+                "VAL": 0.91
+            }
+        },
+        {
+            "kode": "P3-E05",
+            "nama": "Dedak Jagung (P3UB)",
+            "nama_asli": "DEDAK JAGUNG",
+            "kategori": "energi",
+            "harga": 3500.0,
+            "nilai": {
+                "EM": 2950.0,
+                "PK": 10.6,
+                "LK": 6.0,
+                "SK": 5.0,
+                "CA": 0.04,
+                "P": 0.15,
+                "NA": 0.06,
+                "K": 1.2,
+                "CL": 0.07,
+                "MN": 115.0,
+                "ZN": 80.0,
+                "ARG": 0.8,
+                "CYS": 0.2,
+                "GLY": 0.9,
+                "HIS": 0.3,
+                "ILE": 0.6,
+                "LEU": 0.9,
+                "LYS": 0.5,
+                "MET": 0.17,
+                "PHE": 0.45,
+                "THR": 0.37,
+                "TRP": 0.27,
+                "TYR": 0.4,
+                "VAL": 0.7
+            }
+        },
+        {
+            "kode": "P3-E06",
+            "nama": "Gandum (P3UB)",
+            "nama_asli": "GANDUM",
+            "kategori": "energi",
+            "harga": 4000.0,
+            "nilai": {
+                "EM": 2980.0,
+                "PK": 10.7,
+                "LK": 2.1,
+                "SK": 2.1,
+                "CA": 0.05,
+                "MET": 0.31,
+                "PHE": 0.18
+            }
+        },
+        {
+            "kode": "P3-E07",
+            "nama": "Gula (P3UB)",
+            "nama_asli": "GULA",
+            "kategori": "energi",
+            "harga": 7000.0,
+            "nilai": {
+                "EM": 3350.0,
+                "PK": 0.0,
+                "LK": 0.0,
+                "SK": 0.0,
+                "CA": 0.0,
+                "P": 0.0,
+                "NA": 0.0,
+                "K": 0.0,
+                "CL": 0.0,
+                "MN": 0.0,
+                "ZN": 0.0,
+                "ARG": 0.0,
+                "ILE": 0.0,
+                "LEU": 0.0,
+                "LYS": 0.0,
+                "MET": 0.0,
+                "PHE": 0.0,
+                "THR": 0.0,
+                "TRP": 0.0,
+                "TYR": 0.0,
+                "VAL": 0.0
+            }
+        },
+        {
+            "kode": "P3-E08",
+            "nama": "Jagung Kuning (P3UB)",
+            "nama_asli": "JAGUNG KUNING",
+            "kategori": "energi",
+            "harga": 4000.0,
+            "nilai": {
+                "EM": 3370.0,
+                "PK": 8.6,
+                "LK": 3.9,
+                "SK": 3.0,
+                "CA": 0.02,
+                "P": 0.1,
+                "NA": 0.02,
+                "K": 0.28,
+                "CL": 0.04,
+                "MN": 5.0,
+                "ZN": 10.0,
+                "ARG": 0.5,
+                "CYS": 0.18,
+                "GLY": 0.4,
+                "HIS": 0.2,
+                "ILE": 0.4,
+                "LEU": 0.1,
+                "LYS": 0.2,
+                "MET": 0.18,
+                "PHE": 0.5,
+                "THR": 0.4,
+                "TRP": 0.1,
+                "TYR": 0.41,
+                "VAL": 0.4
+            }
+        },
+        {
+            "kode": "P3-E09",
+            "nama": "Menir (P3UB)",
+            "nama_asli": "MENIR",
+            "kategori": "energi",
+            "harga": 3750.0,
+            "nilai": {
+                "EM": 3390.0,
+                "PK": 8.9,
+                "LK": 4.0,
+                "SK": 3.0,
+                "CA": 0.03,
+                "P": 0.4,
+                "ARG": 0.36,
+                "MET": 0.27,
+                "PHE": 0.17,
+                "TYR": 0.09
+            }
+        },
+        {
+            "kode": "P3-E10",
+            "nama": "Pollard (P3UB)",
+            "nama_asli": "POLLARD",
+            "kategori": "energi",
+            "harga": 5000.0,
+            "nilai": {
+                "EM": 1300.0,
+                "PK": 15.0,
+                "LK": 4.0,
+                "SK": 10.0,
+                "CA": 0.14,
+                "P": 0.32,
+                "NA": 1.2,
+                "K": 1.1,
+                "CL": 0.09,
+                "MN": 18.0,
+                "ZN": 15.0,
+                "ARG": 0.7,
+                "CYS": 0.1,
+                "GLY": 0.8,
+                "HIS": 0.18,
+                "ILE": 0.38,
+                "LEU": 0.6,
+                "LYS": 0.3,
+                "MET": 0.17,
+                "PHE": 0.37,
+                "THR": 0.31,
+                "TRP": 0.1,
+                "TYR": 0.6,
+                "VAL": 0.51
+            }
+        },
+        {
+            "kode": "P3-E11",
+            "nama": "Sorghum (P3UB)",
+            "nama_asli": "SORGHUM",
+            "kategori": "energi",
+            "harga": 5000.0,
+            "nilai": {
+                "EM": 3250.0,
+                "PK": 10.0,
+                "LK": 2.8,
+                "SK": 2.0,
+                "CA": 0.03,
+                "P": 0.1,
+                "NA": 0.01,
+                "K": 0.35,
+                "CL": 0.08,
+                "MN": 13.0,
+                "ZN": 17.0,
+                "ARG": 0.36,
+                "CYS": 0.15,
+                "GLY": 0.4,
+                "HIS": 0.19,
+                "ILE": 0.46,
+                "LEU": 1.4,
+                "LYS": 0.2,
+                "MET": 0.13,
+                "PHE": 0.47,
+                "THR": 0.36,
+                "TRP": 0.12,
+                "TYR": 0.7,
+                "VAL": 0.53
+            }
+        },
+        {
+            "kode": "P3-E12",
+            "nama": "Tepung Singkong (P3UB)",
+            "nama_asli": "TEPUNG SINGKONG",
+            "kategori": "energi",
+            "harga": 3000.0,
+            "nilai": {
+                "EM": 2970.0,
+                "PK": 1.5,
+                "LK": 1.0,
+                "SK": 2.0,
+                "CA": 0.18,
+                "P": 0.09,
+                "NA": 0.06,
+                "K": 0.01,
+                "CL": 0.07,
+                "MN": 115.0,
+                "ZN": 90.0,
+                "ARG": 0.04,
+                "CYS": 0.1,
+                "GLY": 0.1,
+                "HIS": 0.15,
+                "ILE": 0.3,
+                "LEU": 0.45,
+                "LYS": 0.03,
+                "MET": 0.09,
+                "PHE": 0.22,
+                "THR": 0.18,
+                "TRP": 0.14,
+                "TYR": 0.2,
+                "VAL": 0.35
+            }
+        },
+        {
+            "kode": "P3-E13",
+            "nama": "Tetes (Bit) (P3UB)",
+            "nama_asli": "TETES ( BIT)",
+            "kategori": "energi",
+            "harga": 2000.0,
+            "nilai": {
+                "EM": 1980.0,
+                "PK": 6.5,
+                "LK": 0.2,
+                "SK": 0.0,
+                "CA": 0.16,
+                "P": 0.2,
+                "NA": 1.2,
+                "K": 2.0,
+                "CL": 0.7,
+                "MN": 5.0
+            }
+        },
+        {
+            "kode": "P3-E14",
+            "nama": "Tetes (Tebu) (P3UB)",
+            "nama_asli": "TETES (TEBU)",
+            "kategori": "energi",
+            "harga": 2000.0,
+            "nilai": {
+                "EM": 1960.0,
+                "PK": 3.0,
+                "LK": 0.1,
+                "SK": 0.0,
+                "CA": 0.9,
+                "P": 0.1,
+                "NA": 0.17,
+                "K": 1.5,
+                "CL": 0.5,
+                "MN": 42.0
+            }
+        },
+        {
+            "kode": "P3-E15",
+            "nama": "Whey (P3UB)",
+            "nama_asli": "WHEY",
+            "kategori": "energi",
+            "harga": 7000.0,
+            "nilai": {
+                "EM": 1910.0,
+                "PK": 13.0,
+                "LK": 0.8,
+                "SK": 0.0,
+                "CA": 0.9,
+                "P": 0.8,
+                "NA": 0.48,
+                "K": 1.2,
+                "CL": 0.7,
+                "MN": 5.0,
+                "ZN": 3.0,
+                "ARG": 0.4,
+                "CYS": 0.3,
+                "GLY": 0.3,
+                "HIS": 0.14,
+                "ILE": 0.7,
+                "LEU": 1.1,
+                "LYS": 0.9,
+                "MET": 0.15,
+                "PHE": 0.3,
+                "THR": 0.7,
+                "TRP": 0.15,
+                "TYR": 0.3,
+                "VAL": 0.66
+            }
+        },
+        {
+            "kode": "P3-P01",
+            "nama": "Bungkil Biji Kapas (P3UB)",
+            "nama_asli": "BUNGKIL BIJI KAPAS",
+            "kategori": "protein",
+            "harga": 4500.0,
+            "nilai": {
+                "EM": 2100.0,
+                "PK": 41.0,
+                "LK": 4.8,
+                "SK": 12.0,
+                "CA": 0.18,
+                "P": 0.33,
+                "NA": 0.03,
+                "K": 1.2,
+                "CL": 0.05,
+                "MN": 23.0,
+                "ARG": 4.4,
+                "CYS": 1.0,
+                "GLY": 2.4,
+                "HIS": 1.1,
+                "ILE": 1.6,
+                "LEU": 2.4,
+                "LYS": 1.6,
+                "MET": 0.6,
+                "PHE": 2.2,
+                "THR": 1.4,
+                "TRP": 0.5,
+                "TYR": 0.7,
+                "VAL": 2.0
+            }
+        },
+        {
+            "kode": "P3-P02",
+            "nama": "Bungkil Biji Karet (P3UB)",
+            "nama_asli": "BUNGKIL BIJI KARET",
+            "kategori": "protein",
+            "harga": 4500.0,
+            "nilai": {
+                "EM": 2159.0,
+                "PK": 24.2,
+                "LK": 3.45,
+                "SK": 9.8,
+                "CA": 0.11
+            }
+        },
+        {
+            "kode": "P3-P03",
+            "nama": "Bungkil Kedelai (P3UB)",
+            "nama_asli": "BUNGKIL KEDELE",
+            "kategori": "protein",
+            "harga": 6000.0,
+            "nilai": {
+                "EM": 2240.0,
+                "PK": 42.0,
+                "LK": 2.0,
+                "SK": 6.0,
+                "CA": 0.29,
+                "P": 0.65,
+                "NA": 0.03,
+                "K": 1.2,
+                "CL": 0.03,
+                "MN": 35.0,
+                "ZN": 27.0,
+                "ARG": 3.2,
+                "CYS": 0.67,
+                "GLY": 2.1,
+                "HIS": 1.1,
+                "ILE": 2.5,
+                "LEU": 3.4,
+                "LYS": 2.9,
+                "MET": 0.65,
+                "PHE": 2.3,
+                "THR": 1.8,
+                "TRP": 0.6,
+                "TYR": 0.7,
+                "VAL": 2.3
+            }
+        },
+        {
+            "kode": "P3-P04",
+            "nama": "Bungkil Kelapa (P3UB)",
+            "nama_asli": "BUNGKIL KELAPA",
+            "kategori": "protein",
+            "harga": 5000.0,
+            "nilai": {
+                "EM": 2200.0,
+                "PK": 18.5,
+                "LK": 2.5,
+                "SK": 15.0,
+                "CA": 0.2,
+                "P": 0.57,
+                "NA": 0.04,
+                "K": 1.1,
+                "CL": 0.03,
+                "MN": 55.0,
+                "ZN": 100.0,
+                "ARG": 2.7,
+                "CYS": 0.3,
+                "GLY": 1.0,
+                "HIS": 0.56,
+                "ILE": 0.66,
+                "LEU": 1.49,
+                "LYS": 0.64,
+                "MET": 0.29,
+                "PHE": 0.9,
+                "THR": 0.65,
+                "TRP": 0.2,
+                "TYR": 0.56,
+                "VAL": 0.98
+            }
+        },
+        {
+            "kode": "P3-P05",
+            "nama": "Bungkil Wijen (P3UB)",
+            "nama_asli": "BUNGKIL WIJEN",
+            "kategori": "protein",
+            "harga": 5500.0,
+            "nilai": {
+                "EM": 1910.0,
+                "PK": 45.0,
+                "LK": 5.0,
+                "SK": 5.0,
+                "CA": 2.0,
+                "P": 0.3,
+                "NA": 0.04,
+                "K": 1.2,
+                "CL": 0.06,
+                "MN": 48.0,
+                "ZN": 100.0,
+                "ARG": 4.8,
+                "CYS": 0.6,
+                "GLY": 4.2,
+                "HIS": 1.1,
+                "ILE": 2.1,
+                "LEU": 3.4,
+                "LYS": 1.3,
+                "MET": 1.4,
+                "PHE": 2.2,
+                "THR": 1.6,
+                "TRP": 0.76,
+                "TYR": 2.0,
+                "VAL": 2.4
+            }
+        },
+        {
+            "kode": "P3-P06",
+            "nama": "Bungkil Biji Bunga Matahari (P3UB)",
+            "nama_asli": "BUNGKIL.B.MATAHARI",
+            "kategori": "protein",
+            "harga": 7000.0,
+            "nilai": {
+                "EM": 1760.0,
+                "PK": 31.0,
+                "LK": 2.5,
+                "SK": 21.0,
+                "CA": 0.4,
+                "P": 0.3,
+                "NA": 0.01,
+                "K": 1.0,
+                "CL": 0.17,
+                "MN": 23.0,
+                "ZN": 100.0,
+                "ARG": 3.2,
+                "CYS": 0.33,
+                "GLY": 2.4,
+                "HIS": 1.0,
+                "ILE": 2.1,
+                "LEU": 2.5,
+                "LYS": 1.3,
+                "MET": 0.5,
+                "PHE": 2.1,
+                "THR": 1.5,
+                "TRP": 0.6,
+                "TYR": 0.7,
+                "VAL": 2.3
+            }
+        },
+        {
+            "kode": "P3-P07",
+            "nama": "Bungkil Kacang Tanah (P3UB)",
+            "nama_asli": "BUNGKIL.KC. TANAH",
+            "kategori": "protein",
+            "harga": 6500.0,
+            "nilai": {
+                "EM": 2200.0,
+                "PK": 42.0,
+                "LK": 1.9,
+                "SK": 17.0,
+                "CA": 0.2,
+                "P": 0.2,
+                "NA": 0.07,
+                "K": 1.2,
+                "CL": 0.03,
+                "MN": 29.0,
+                "ZN": 20.0,
+                "ARG": 5.2,
+                "CYS": 0.8,
+                "GLY": 2.6,
+                "HIS": 1.1,
+                "ILE": 2.2,
+                "LEU": 3.2,
+                "LYS": 1.8,
+                "MET": 0.5,
+                "PHE": 2.5,
+                "THR": 1.4,
+                "TRP": 0.5,
+                "TYR": 1.8,
+                "VAL": 2.2
+            }
+        },
+        {
+            "kode": "P3-P08",
+            "nama": "Buttermilk Kering (P3UB)",
+            "nama_asli": "BUTERMILK KERING",
+            "kategori": "protein",
+            "harga": 5000.0,
+            "nilai": {
+                "EM": 2730.0,
+                "PK": 32.0,
+                "LK": 5.0,
+                "SK": 0.4,
+                "CA": 1.3,
+                "P": 0.9,
+                "NA": 0.5,
+                "K": 0.99,
+                "CL": 0.7,
+                "MN": 3.0,
+                "ARG": 1.1,
+                "CYS": 0.4,
+                "GLY": 0.6,
+                "HIS": 0.9,
+                "ILE": 2.7,
+                "LEU": 3.4,
+                "LYS": 2.4,
+                "MET": 0.7,
+                "PHE": 1.5,
+                "THR": 1.6,
+                "TRP": 0.5,
+                "TYR": 1.0,
+                "VAL": 2.8
+            }
+        },
+        {
+            "kode": "P3-P09",
+            "nama": "Foka (P3UB)",
+            "nama_asli": "FOKA",
+            "kategori": "protein",
+            "harga": 4500.0,
+            "nilai": {
+                "EM": 2700.0,
+                "PK": 14.0,
+                "LK": 1.8,
+                "SK": 10.1,
+                "CA": 2.25,
+                "P": 1.0,
+                "NA": 0.1,
+                "K": 1.1,
+                "CL": 0.07,
+                "ARG": 0.013,
+                "CYS": 0.37,
+                "GLY": 0.2,
+                "HIS": 0.52,
+                "ILE": 0.56,
+                "LEU": 1.4,
+                "LYS": 0.71,
+                "MET": 0.27,
+                "PHE": 0.71,
+                "THR": 0.57,
+                "TRP": 0.09,
+                "TYR": 0.63,
+                "VAL": 0.84
+            }
+        },
+        {
+            "kode": "P3-P10",
+            "nama": "Hidrolisat Isi Rumen (P3UB)",
+            "nama_asli": "HIDROLISIS I. RUMEN",
+            "kategori": "protein",
+            "harga": 4000.0,
+            "nilai": {
+                "EM": 2000.0,
+                "PK": 16.2,
+                "LK": 2.3,
+                "SK": 25.4,
+                "CA": 0.38,
+                "P": 0.55
+            }
+        },
+        {
+            "kode": "P3-P11",
+            "nama": "Kacang Buncis (P3UB)",
+            "nama_asli": "KACANG BUNCIS",
+            "kategori": "protein",
+            "harga": 4500.0,
+            "nilai": {
+                "EM": 2330.0,
+                "PK": 23.5,
+                "LK": 1.4,
+                "SK": 4.5,
+                "CA": 0.13,
+                "P": 0.2,
+                "NA": 0.04,
+                "K": 1.3,
+                "CL": 0.04,
+                "MN": 24.0
+            }
+        },
+        {
+            "kode": "P3-P12",
+            "nama": "Kacang Hijau (P3UB)",
+            "nama_asli": "KACANG HIJAU",
+            "kategori": "protein",
+            "harga": 4500.0,
+            "nilai": {
+                "EM": 2220.0,
+                "PK": 21.3,
+                "LK": 0.9,
+                "SK": 4.5,
+                "CA": 0.1,
+                "MET": 1.75,
+                "PHE": 0.4
+            }
+        },
+        {
+            "kode": "P3-P13",
+            "nama": "Kacang Kapri (P3UB)",
+            "nama_asli": "KACANG KAPRI",
+            "kategori": "protein",
+            "harga": 5000.0,
+            "nilai": {
+                "EM": 2200.0,
+                "PK": 22.0,
+                "LK": 1.1,
+                "SK": 6.0,
+                "CA": 0.15,
+                "P": 0.1,
+                "NA": 0.04,
+                "K": 0.4,
+                "CL": 0.06,
+                "ZN": 30.0,
+                "ARG": 1.4,
+                "CYS": 0.17,
+                "GLY": 1.1,
+                "HIS": 0.72,
+                "ILE": 1.1,
+                "LEU": 1.8,
+                "LYS": 1.6,
+                "MET": 0.31,
+                "PHE": 1.3,
+                "THR": 0.94,
+                "TRP": 0.24,
+                "VAL": 1.3
+            }
+        },
+        {
+            "kode": "P3-P14",
+            "nama": "Kacang Kedelai (P3UB)",
+            "nama_asli": "KACANG KEDELE",
+            "kategori": "protein",
+            "harga": 5000.0,
+            "nilai": {
+                "EM": 3510.0,
+                "PK": 38.0,
+                "LK": 18.0,
+                "SK": 5.0,
+                "CA": 0.25,
+                "P": 0.25,
+                "NA": 0.02,
+                "K": 1.5,
+                "CL": 0.03,
+                "MN": 30.0,
+                "ZN": 20.0,
+                "ARG": 2.8,
+                "CYS": 0.64,
+                "GLY": 2.0,
+                "HIS": 0.89,
+                "ILE": 2.0,
+                "LEU": 2.8,
+                "LYS": 2.4,
+                "MET": 0.51,
+                "PHE": 1.8,
+                "THR": 1.5,
+                "TRP": 0.55,
+                "TYR": 1.2,
+                "VAL": 1.8
+            }
+        },
+        {
+            "kode": "P3-P15",
+            "nama": "Konsentrat Broiler (P3UB)",
+            "nama_asli": "KONSENTRAT BROILER",
+            "kategori": "protein",
+            "harga": 9000.0,
+            "nilai": {
+                "EM": 2800.0,
+                "PK": 41.0,
+                "LK": 6.0,
+                "SK": 5.0,
+                "CA": 2.5,
+                "P": 1.5,
+                "MET": 3.0,
+                "PHE": 1.4
+            }
+        },
+        {
+            "kode": "P3-P16",
+            "nama": "Konsentrat Layer (P3UB)",
+            "nama_asli": "KONSENTRAT LAYER",
+            "kategori": "protein",
+            "harga": 8000.0,
+            "nilai": {
+                "EM": 2500.0,
+                "PK": 32.0,
+                "LK": 6.0,
+                "SK": 6.0,
+                "CA": 3.4,
+                "MET": 2.1,
+                "PHE": 1.2
+            }
+        },
+        {
+            "kode": "P3-P17",
+            "nama": "Meat Bone Meal (MBM) (P3UB)",
+            "nama_asli": "MBM",
+            "kategori": "protein",
+            "harga": 6000.0,
+            "nilai": {
+                "EM": 2200.0,
+                "PK": 52.0,
+                "LK": 10.0,
+                "SK": 2.8,
+                "CA": 10.0,
+                "P": 5.1,
+                "NA": 0.7,
+                "K": 1.45,
+                "CL": 0.69,
+                "MN": 14.0,
+                "ZN": 93.0,
+                "ARG": 3.28,
+                "CYS": 0.69,
+                "GLY": 6.65,
+                "HIS": 0.96,
+                "ILE": 1.54,
+                "LEU": 3.28,
+                "LYS": 2.61,
+                "MET": 0.69,
+                "PHE": 1.81,
+                "THR": 1.74,
+                "TRP": 0.27,
+                "TYR": 1.2,
+                "VAL": 2.36
+            }
+        },
+        {
+            "kode": "P3-P18",
+            "nama": "Ragi Bir (P3UB)",
+            "nama_asli": "RAGI BIR",
+            "kategori": "protein",
+            "harga": 2500.0,
+            "nilai": {
+                "EM": 1850.0,
+                "PK": 35.0,
+                "LK": 5.0,
+                "SK": 3.0,
+                "CA": 0.13,
+                "P": 0.5,
+                "NA": 0.07,
+                "K": 1.7,
+                "CL": 0.12,
+                "MN": 6.0,
+                "ZN": 39.0,
+                "ARG": 1.8,
+                "CYS": 0.43,
+                "GLY": 1.3,
+                "HIS": 0.8,
+                "ILE": 0.8,
+                "LEU": 1.7,
+                "LYS": 2.6,
+                "MET": 2.4,
+                "PHE": 0.58,
+                "THR": 1.5,
+                "TRP": 1.63,
+                "TYR": 1.17,
+                "VAL": 1.9
+            }
+        },
+        {
+            "kode": "P3-P19",
+            "nama": "Ragi Torula (P3UB)",
+            "nama_asli": "RAGI TORULA",
+            "kategori": "protein",
+            "harga": 2000.0,
+            "nilai": {
+                "EM": 1850.0,
+                "PK": 48.0,
+                "LK": 5.0,
+                "SK": 2.0,
+                "CA": 0.57,
+                "P": 0.5,
+                "NA": 0.01,
+                "K": 1.9,
+                "CL": 0.02,
+                "MN": 13.0,
+                "ZN": 100.0,
+                "ARG": 2.6,
+                "CYS": 0.6,
+                "GLY": 2.7,
+                "HIS": 1.4,
+                "ILE": 2.9,
+                "LEU": 3.5,
+                "LYS": 3.8,
+                "MET": 0.8,
+                "PHE": 3.0,
+                "THR": 2.6,
+                "TRP": 0.5,
+                "TYR": 2.1,
+                "VAL": 2.9
+            }
+        },
+        {
+            "kode": "P3-P20",
+            "nama": "Susu Skim (P3UB)",
+            "nama_asli": "SUSU SKIM",
+            "kategori": "protein",
+            "harga": 6000.0,
+            "nilai": {
+                "EM": 2510.0,
+                "PK": 33.0,
+                "LK": 0.9,
+                "SK": 0.2,
+                "CA": 1.3,
+                "P": 1.0,
+                "NA": 0.5,
+                "K": 1.5,
+                "CL": 0.9,
+                "MN": 2.0,
+                "ZN": 40.0,
+                "ARG": 1.1,
+                "CYS": 0.42,
+                "GLY": 0.7,
+                "HIS": 0.84,
+                "ILE": 2.1,
+                "LEU": 3.3,
+                "LYS": 2.3,
+                "MET": 1.0,
+                "PHE": 1.6,
+                "THR": 1.7,
+                "TRP": 0.45,
+                "TYR": 0.82,
+                "VAL": 2.4
+            }
+        },
+        {
+            "kode": "P3-P21",
+            "nama": "Tepung Ikan (Ancovetta) (P3UB)",
+            "nama_asli": "T IKAN(Ancovetta)",
+            "kategori": "protein",
+            "harga": 8000.0,
+            "nilai": {
+                "EM": 2850.0,
+                "PK": 50.0,
+                "LK": 4.0,
+                "SK": 1.0,
+                "CA": 4.0,
+                "P": 2.6,
+                "NA": 0.8,
+                "K": 0.7,
+                "CL": 0.3,
+                "MN": 22.0,
+                "ZN": 110.0,
+                "ARG": 3.4,
+                "CYS": 1.0,
+                "GLY": 4.6,
+                "HIS": 1.5,
+                "ILE": 3.6,
+                "LEU": 5.0,
+                "LYS": 5.2,
+                "MET": 1.8,
+                "PHE": 2.7,
+                "THR": 2.6,
+                "TRP": 0.8,
+                "TYR": 2.0,
+                "VAL": 3.4
+            }
+        },
+        {
+            "kode": "P3-P22",
+            "nama": "Tepung Daun Gamal (P3UB)",
+            "nama_asli": "T. DAUN GAMAL",
+            "kategori": "protein",
+            "harga": 4500.0,
+            "nilai": {
+                "EM": 1630.0,
+                "PK": 20.0,
+                "LK": 3.6,
+                "SK": 22.0,
+                "CA": 1.5,
+                "P": 0.27,
+                "NA": 0.18,
+                "K": 2.5,
+                "CL": 0.38,
+                "MN": 44.0,
+                "ZN": 32.0,
+                "ARG": 0.9,
+                "ILE": 0.33,
+                "LEU": 0.9,
+                "LYS": 1.25,
+                "MET": 0.9,
+                "PHE": 0.3,
+                "THR": 0.8,
+                "TRP": 0.7,
+                "TYR": 0.25,
+                "VAL": 0.9
+            }
+        },
+        {
+            "kode": "P3-P23",
+            "nama": "Tepung Ikan (Herring) (P3UB)",
+            "nama_asli": "T.IKAN (Herring))",
+            "kategori": "protein",
+            "harga": 8000.0,
+            "nilai": {
+                "EM": 2640.0,
+                "PK": 72.0,
+                "LK": 10.0,
+                "SK": 1.0,
+                "CA": 2.0,
+                "P": 1.5,
+                "NA": 0.5,
+                "K": 1.1,
+                "CL": 1.0,
+                "MN": 10.0,
+                "ARG": 6.8,
+                "CYS": 1.2,
+                "GLY": 5.9,
+                "HIS": 1.6,
+                "ILE": 3.7,
+                "LEU": 5.19,
+                "LYS": 6.4,
+                "MET": 2.0,
+                "PHE": 2.8,
+                "THR": 2.8,
+                "TRP": 0.9,
+                "TYR": 2.1,
+                "VAL": 3.5
+            }
+        },
+        {
+            "kode": "P3-P24",
+            "nama": "Tepung Ikan (Menhaden) (P3UB)",
+            "nama_asli": "T.IKAN (Menhaden)",
+            "kategori": "protein",
+            "harga": 8200.0,
+            "nilai": {
+                "EM": 2650.0,
+                "PK": 50.0,
+                "LK": 9.0,
+                "SK": 1.0,
+                "CA": 5.5,
+                "P": 3.5,
+                "NA": 0.3,
+                "K": 0.7,
+                "CL": 1.2,
+                "MN": 36.0,
+                "ZN": 150.0,
+                "ARG": 3.8,
+                "CYS": 0.94,
+                "GLY": 4.4,
+                "HIS": 1.4,
+                "ILE": 3.6,
+                "LEU": 5.0,
+                "LYS": 4.0,
+                "MET": 1.3,
+                "PHE": 2.7,
+                "THR": 2.6,
+                "TRP": 0.8,
+                "TYR": 2.0,
+                "VAL": 3.4
+            }
+        },
+        {
+            "kode": "P3-P25",
+            "nama": "Tepung Bekicot (P3UB)",
+            "nama_asli": "TEPUNG BEKICOT",
+            "kategori": "protein",
+            "harga": 5500.0,
+            "nilai": {
+                "EM": 4906.0,
+                "PK": 61.0,
+                "LK": 6.1,
+                "SK": 4.5,
+                "CA": 2.0,
+                "MET": 4.35,
+                "PHE": 1.0
+            }
+        },
+        {
+            "kode": "P3-P26",
+            "nama": "Tepung Bulu Ayam (P3UB)",
+            "nama_asli": "TEPUNG BULU AYAM",
+            "kategori": "protein",
+            "harga": 5500.0,
+            "nilai": {
+                "EM": 2310.0,
+                "PK": 85.0,
+                "LK": 2.5,
+                "SK": 1.5,
+                "CA": 0.32,
+                "P": 0.32,
+                "ARG": 5.6,
+                "CYS": 3.0,
+                "LYS": 1.5,
+                "MET": 0.5,
+                "TRP": 0.5
+            }
+        },
+        {
+            "kode": "P3-P27",
+            "nama": "Tepung Daging (P3UB)",
+            "nama_asli": "TEPUNG DAGING",
+            "kategori": "protein",
+            "harga": 6500.0,
+            "nilai": {
+                "EM": 2957.0,
+                "PK": 57.0,
+                "LK": 12.0,
+                "SK": 0.0,
+                "CA": 5.96,
+                "MET": 3.31,
+                "PHE": 0.86
+            }
+        },
+        {
+            "kode": "P3-P28",
+            "nama": "Tepung Darah (P3UB)",
+            "nama_asli": "TEPUNG DARAH",
+            "kategori": "protein",
+            "harga": 5000.0,
+            "nilai": {
+                "EM": 2750.0,
+                "PK": 85.0,
+                "LK": 1.1,
+                "SK": 1.0,
+                "CA": 0.15,
+                "P": 0.32,
+                "NA": 0.32,
+                "K": 0.09,
+                "CL": 0.27,
+                "MN": 5.0,
+                "ARG": 3.5,
+                "CYS": 1.4,
+                "GLY": 3.4,
+                "HIS": 4.2,
+                "ILE": 1.0,
+                "LEU": 10.2,
+                "LYS": 6.9,
+                "MET": 6.9,
+                "PHE": 6.1,
+                "THR": 3.7,
+                "TRP": 1.1,
+                "TYR": 1.8,
+                "VAL": 6.5
+            }
+        },
+        {
+            "kode": "P3-P29",
+            "nama": "Tepung Lamtoro (P3UB)",
+            "nama_asli": "TEPUNG LAMTORO",
+            "kategori": "protein",
+            "harga": 3000.0,
+            "nilai": {
+                "EM": 828.0,
+                "PK": 18.9,
+                "LK": 5.9,
+                "SK": 16.3,
+                "CA": 0.05,
+                "MET": 0.55,
+                "PHE": 0.06
+            }
+        },
+        {
+            "kode": "P3-P30",
+            "nama": "Tepung Kepala Udang (P3UB)",
+            "nama_asli": "TEPUNG KEPALA UDANG",
+            "kategori": "protein",
+            "harga": 8000.0,
+            "nilai": {
+                "EM": 2400.0,
+                "PK": 40.0,
+                "LK": 4.0,
+                "SK": 1.0,
+                "CA": 4.0,
+                "P": 2.6,
+                "NA": 0.8,
+                "K": 0.7,
+                "CL": 0.3,
+                "MN": 22.0,
+                "ZN": 110.0,
+                "ARG": 3.4,
+                "CYS": 1.0,
+                "GLY": 4.6,
+                "HIS": 1.5,
+                "ILE": 3.6,
+                "LEU": 5.0,
+                "LYS": 5.2,
+                "MET": 1.8,
+                "PHE": 2.7,
+                "THR": 2.6,
+                "TRP": 0.8,
+                "TYR": 2.0,
+                "VAL": 3.4
+            }
+        },
+        {
+            "kode": "P3-M01",
+            "nama": "Trikalsium Fosfat Ca3(PO4)2 (P3UB)",
+            "nama_asli": "Ca3(PO4)2",
+            "kategori": "mineral",
+            "harga": 1200.0,
+            "nilai": {
+                "CA": 38.0,
+                "P": 20.0
+            }
+        },
+        {
+            "kode": "P3-M02",
+            "nama": "Kalsium Karbonat (CaCO3) (P3UB)",
+            "nama_asli": "CaCO3",
+            "kategori": "mineral",
+            "harga": 1000.0,
+            "nilai": {
+                "CA": 40.0
+            }
+        },
+        {
+            "kode": "P3-M03",
+            "nama": "Dikalsium Fosfat (P3UB)",
+            "nama_asli": "DICALCIUM PHOSPHAT",
+            "kategori": "mineral",
+            "harga": 1300.0,
+            "nilai": {
+                "EM": 0.0,
+                "PK": 0.0,
+                "LK": 0.0,
+                "SK": 0.0,
+                "CA": 18.65,
+                "P": 0.1,
+                "NA": 0.0,
+                "ARG": 0.0
+            }
+        },
+        {
+            "kode": "P3-A01",
+            "nama": "DL-Metionin (P3UB)",
+            "nama_asli": "DL Metionin",
+            "kategori": "asam_amino",
+            "harga": 40000.0,
+            "nilai": {
+                "MET": 90.0
+            }
+        },
+        {
+            "kode": "P3-M04",
+            "nama": "Garam (P3UB)",
+            "nama_asli": "GARAM",
+            "kategori": "mineral",
+            "harga": 1200.0,
+            "nilai": {
+                "EM": 0.0,
+                "PK": 0.0,
+                "LK": 0.0,
+                "SK": 0.0,
+                "CA": 0.0,
+                "P": 0.0,
+                "NA": 48.0,
+                "CL": 32.0,
+                "ARG": 0.0,
+                "ILE": 0.0,
+                "LEU": 0.0,
+                "LYS": 0.0,
+                "MET": 0.0,
+                "PHE": 0.0,
+                "THR": 0.0,
+                "TRP": 0.0,
+                "TYR": 0.0,
+                "VAL": 0.0
+            }
+        },
+        {
+            "kode": "P3-M05",
+            "nama": "Kapur (P3UB)",
+            "nama_asli": "KAPUR",
+            "kategori": "mineral",
+            "harga": 1000.0,
+            "nilai": {
+                "EM": 0.0,
+                "PK": 0.0,
+                "LK": 0.0,
+                "SK": 0.0,
+                "CA": 38.0,
+                "P": 0.0,
+                "NA": 0.0,
+                "ARG": 0.0,
+                "ILE": 0.0,
+                "LEU": 0.0,
+                "LYS": 0.0,
+                "MET": 0.0,
+                "PHE": 0.0,
+                "THR": 0.0,
+                "TRP": 0.0,
+                "TYR": 0.0,
+                "VAL": 0.0
+            }
+        },
+        {
+            "kode": "P3-M06",
+            "nama": "Kulit Kerang (P3UB)",
+            "nama_asli": "KULIT KERANG",
+            "kategori": "mineral",
+            "harga": 2000.0,
+            "nilai": {
+                "EM": 0.0,
+                "PK": 0.0,
+                "LK": 0.0,
+                "SK": 0.0,
+                "CA": 37.0,
+                "P": 0.0,
+                "NA": 0.0,
+                "ARG": 0.0,
+                "ILE": 0.0,
+                "LEU": 0.0,
+                "LYS": 0.0,
+                "MET": 0.0,
+                "PHE": 0.0,
+                "THR": 0.0,
+                "TRP": 0.0,
+                "TYR": 0.0,
+                "VAL": 0.0
+            }
+        },
+        {
+            "kode": "P3-A02",
+            "nama": "L-Lisin HCl (P3UB)",
+            "nama_asli": "L-lysin HCl",
+            "kategori": "asam_amino",
+            "harga": 40000.0,
+            "nilai": {
+                "LYS": 80.0
+            }
+        },
+        {
+            "kode": "P3-M07",
+            "nama": "Mangan Sulfat (MnSO4·H2O) (P3UB)",
+            "nama_asli": "MnSO4H2O",
+            "kategori": "mineral",
+            "harga": 5000.0,
+            "nilai": {
+                "MN": 364000.0
+            }
+        },
+        {
+            "kode": "P3-T01",
+            "nama": "Premix (P3UB)",
+            "nama_asli": "PREMIX",
+            "kategori": "tambahan",
+            "harga": 5000.0,
+            "nilai": {
+                "EM": 0.0,
+                "PK": 0.0,
+                "LK": 0.0,
+                "SK": 0.0,
+                "CA": 25.0,
+                "P": 15.0,
+                "NA": 0.0,
+                "ARG": 0.0,
+                "ILE": 0.0,
+                "LEU": 0.0,
+                "LYS": 0.0,
+                "MET": 0.0,
+                "PHE": 0.0,
+                "THR": 0.0,
+                "TRP": 0.0,
+                "TYR": 0.0,
+                "VAL": 0.0
+            }
+        },
+        {
+            "kode": "P3-M08",
+            "nama": "Tepung Tulang (P3UB)",
+            "nama_asli": "TEPUNG TULANG",
+            "kategori": "mineral",
+            "harga": 2500.0,
+            "nilai": {
+                "EM": 818.0,
+                "PK": 12.0,
+                "LK": 3.0,
+                "SK": 2.3,
+                "CA": 26.0,
+                "P": 13.5,
+                "MET": 1.27,
+                "PHE": 0.19
+            }
+        },
+        {
+            "kode": "P3-E16",
+            "nama": "Minyak Ikan (P3UB)",
+            "nama_asli": "MINYAK IKAN",
+            "kategori": "energi",
+            "harga": 7000.0,
+            "nilai": {
+                "EM": 8450.0,
+                "PK": 0.0,
+                "LK": 100.0,
+                "SK": 0.0,
+                "CA": 0.0,
+                "P": 0.0,
+                "NA": 0.0,
+                "K": 0.0,
+                "CL": 0.0,
+                "MN": 0.0,
+                "ZN": 0.0,
+                "ARG": 0.0,
+                "ILE": 0.0,
+                "LEU": 0.0,
+                "LYS": 0.0,
+                "MET": 0.0,
+                "PHE": 0.0,
+                "THR": 0.0,
+                "TRP": 0.0,
+                "TYR": 0.0,
+                "VAL": 0.0
+            }
+        },
+        {
+            "kode": "P3-E17",
+            "nama": "Minyak Kelapa (P3UB)",
+            "nama_asli": "MINYAK KELAPA",
+            "kategori": "energi",
+            "harga": 6000.0,
+            "nilai": {
+                "EM": 8600.0,
+                "PK": 0.0,
+                "LK": 100.0,
+                "SK": 0.0,
+                "CA": 0.0,
+                "P": 0.0,
+                "NA": 0.0,
+                "K": 0.0,
+                "CL": 0.0,
+                "MN": 0.0,
+                "ZN": 0.0,
+                "ARG": 0.0,
+                "CYS": 0.0,
+                "GLY": 0.0,
+                "HIS": 0.0,
+                "ILE": 0.0,
+                "LEU": 0.0,
+                "LYS": 0.0,
+                "MET": 0.0,
+                "PHE": 0.0,
+                "THR": 0.0,
+                "TRP": 0.0,
+                "TYR": 0.0,
+                "VAL": 0.0
+            }
+        },
+        {
+            "kode": "P3-E18",
+            "nama": "Minyak Tumbuhan (P3UB)",
+            "nama_asli": "MINYAK TUMBUHAN",
+            "kategori": "energi",
+            "harga": 6250.0,
+            "nilai": {
+                "EM": 8950.0,
+                "PK": 0.0,
+                "LK": 100.0,
+                "SK": 0.0,
+                "CA": 0.0,
+                "P": 0.0,
+                "NA": 0.0,
+                "K": 0.0,
+                "CL": 0.0,
+                "MN": 0.0,
+                "ZN": 0.0,
+                "ARG": 0.0,
+                "ILE": 0.0,
+                "LEU": 0.0,
+                "LYS": 0.0,
+                "MET": 0.0,
+                "PHE": 0.0,
+                "THR": 0.0,
+                "TRP": 0.0,
+                "TYR": 0.0,
+                "VAL": 0.0
+            }
+        }
+    ],
+    "kebutuhan": [
+        {
+            "nama_asli": "Ayam Pedaging Periode Stater",
+            "jenis": "AYAM PEDAGING",
+            "periode": "Starter",
+            "kebutuhan": {
+                "EM": [
+                    3000.0,
+                    null
+                ],
+                "PK": [
+                    22.0,
+                    null
+                ],
+                "LK": [
+                    5.0,
+                    8.0
+                ],
+                "SK": [
+                    3.0,
+                    5.0
+                ],
+                "CA": [
+                    0.9,
+                    1.1
+                ],
+                "P": [
+                    0.7,
+                    0.9
+                ],
+                "NA": [
+                    0.2,
+                    null
+                ],
+                "K": [
+                    0.3,
+                    null
+                ],
+                "CL": [
+                    0.2,
+                    null
+                ],
+                "MN": [
+                    60.0,
+                    null
+                ],
+                "ZN": [
+                    40.0,
+                    null
+                ],
+                "ARG": [
+                    1.25,
+                    null
+                ],
+                "CYS": [
+                    0.4,
+                    null
+                ],
+                "GLY": [
+                    1.0,
+                    null
+                ],
+                "HIS": [
+                    0.35,
+                    null
+                ],
+                "ILE": [
+                    0.8,
+                    null
+                ],
+                "LEU": [
+                    1.2,
+                    null
+                ],
+                "LYS": [
+                    1.1,
+                    null
+                ],
+                "MET": [
+                    0.5,
+                    null
+                ],
+                "PHE": [
+                    0.72,
+                    null
+                ],
+                "THR": [
+                    0.8,
+                    null
+                ],
+                "TRP": [
+                    0.2,
+                    null
+                ],
+                "TYR": [
+                    0.62,
+                    null
+                ],
+                "VAL": [
+                    0.9,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Ayam Pedaging Periode Finisher",
+            "jenis": "AYAM PEDAGING",
+            "periode": "Finisher",
+            "kebutuhan": {
+                "EM": [
+                    3100.0,
+                    null
+                ],
+                "PK": [
+                    20.0,
+                    null
+                ],
+                "LK": [
+                    5.0,
+                    8.0
+                ],
+                "SK": [
+                    3.0,
+                    5.0
+                ],
+                "CA": [
+                    0.9,
+                    1.1
+                ],
+                "P": [
+                    0.7,
+                    0.9
+                ],
+                "NA": [
+                    0.15,
+                    null
+                ],
+                "K": [
+                    0.3,
+                    null
+                ],
+                "CL": [
+                    0.15,
+                    null
+                ],
+                "MN": [
+                    60.0,
+                    null
+                ],
+                "ZN": [
+                    40.0,
+                    null
+                ],
+                "ARG": [
+                    1.1,
+                    null
+                ],
+                "CYS": [
+                    0.34,
+                    null
+                ],
+                "GLY": [
+                    0.9,
+                    null
+                ],
+                "HIS": [
+                    0.32,
+                    null
+                ],
+                "ILE": [
+                    0.73,
+                    null
+                ],
+                "LEU": [
+                    1.09,
+                    null
+                ],
+                "LYS": [
+                    1.0,
+                    null
+                ],
+                "MET": [
+                    0.38,
+                    null
+                ],
+                "PHE": [
+                    0.65,
+                    null
+                ],
+                "THR": [
+                    0.74,
+                    null
+                ],
+                "TRP": [
+                    0.18,
+                    null
+                ],
+                "TYR": [
+                    0.57,
+                    null
+                ],
+                "VAL": [
+                    0.82,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Ayam Petelur Periode Stater",
+            "jenis": "AYAM PETELUR",
+            "periode": "Starter",
+            "kebutuhan": {
+                "EM": [
+                    2800.0,
+                    null
+                ],
+                "PK": [
+                    19.0,
+                    null
+                ],
+                "LK": [
+                    4.0,
+                    6.0
+                ],
+                "SK": [
+                    4.0,
+                    5.0
+                ],
+                "CA": [
+                    0.9,
+                    1.1
+                ],
+                "P": [
+                    0.6,
+                    0.8
+                ],
+                "NA": [
+                    0.15,
+                    null
+                ],
+                "K": [
+                    0.25,
+                    null
+                ],
+                "CL": [
+                    0.15,
+                    null
+                ],
+                "MN": [
+                    60.0,
+                    null
+                ],
+                "ZN": [
+                    40.0,
+                    null
+                ],
+                "ARG": [
+                    1.0,
+                    null
+                ],
+                "CYS": [
+                    0.28,
+                    null
+                ],
+                "GLY": [
+                    0.45,
+                    null
+                ],
+                "HIS": [
+                    0.26,
+                    null
+                ],
+                "ILE": [
+                    0.6,
+                    null
+                ],
+                "LEU": [
+                    1.1,
+                    null
+                ],
+                "LYS": [
+                    0.85,
+                    null
+                ],
+                "MET": [
+                    0.3,
+                    null
+                ],
+                "PHE": [
+                    0.54,
+                    null
+                ],
+                "THR": [
+                    0.68,
+                    null
+                ],
+                "TRP": [
+                    0.17,
+                    null
+                ],
+                "TYR": [
+                    0.46,
+                    null
+                ],
+                "VAL": [
+                    0.62,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Ayam Petelur Periode Grower",
+            "jenis": "AYAM PETELUR",
+            "periode": "Grower",
+            "kebutuhan": {
+                "EM": [
+                    2600.0,
+                    null
+                ],
+                "PK": [
+                    16.0,
+                    null
+                ],
+                "LK": [
+                    4.0,
+                    6.0
+                ],
+                "SK": [
+                    5.0,
+                    6.0
+                ],
+                "CA": [
+                    0.9,
+                    1.1
+                ],
+                "P": [
+                    0.6,
+                    0.8
+                ],
+                "NA": [
+                    0.15,
+                    null
+                ],
+                "K": [
+                    0.25,
+                    null
+                ],
+                "CL": [
+                    0.12,
+                    null
+                ],
+                "MN": [
+                    30.0,
+                    null
+                ],
+                "ZN": [
+                    35.0,
+                    null
+                ],
+                "ARG": [
+                    0.83,
+                    null
+                ],
+                "CYS": [
+                    0.27,
+                    null
+                ],
+                "GLY": [
+                    0.28,
+                    null
+                ],
+                "HIS": [
+                    0.22,
+                    null
+                ],
+                "ILE": [
+                    0.5,
+                    null
+                ],
+                "LEU": [
+                    0.85,
+                    null
+                ],
+                "LYS": [
+                    0.6,
+                    null
+                ],
+                "MET": [
+                    0.25,
+                    null
+                ],
+                "PHE": [
+                    0.45,
+                    null
+                ],
+                "THR": [
+                    0.57,
+                    null
+                ],
+                "TRP": [
+                    0.14,
+                    null
+                ],
+                "TYR": [
+                    0.38,
+                    null
+                ],
+                "VAL": [
+                    0.52,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Ayam Petelur Periode Layer 1",
+            "jenis": "AYAM PETELUR",
+            "periode": "Layer 1",
+            "kebutuhan": {
+                "EM": [
+                    2650.0,
+                    null
+                ],
+                "PK": [
+                    17.0,
+                    null
+                ],
+                "LK": [
+                    4.0,
+                    6.0
+                ],
+                "SK": [
+                    4.0,
+                    6.0
+                ],
+                "CA": [
+                    3.3,
+                    3.8
+                ],
+                "P": [
+                    0.7,
+                    0.9
+                ],
+                "NA": [
+                    0.15,
+                    null
+                ],
+                "K": [
+                    0.15,
+                    null
+                ],
+                "CL": [
+                    0.15,
+                    null
+                ],
+                "MN": [
+                    30.0,
+                    null
+                ],
+                "ZN": [
+                    35.0,
+                    null
+                ],
+                "ARG": [
+                    0.85,
+                    null
+                ],
+                "CYS": [
+                    0.27,
+                    null
+                ],
+                "GLY": [
+                    0.5,
+                    null
+                ],
+                "HIS": [
+                    0.34,
+                    null
+                ],
+                "ILE": [
+                    0.68,
+                    null
+                ],
+                "LEU": [
+                    1.32,
+                    null
+                ],
+                "LYS": [
+                    0.73,
+                    null
+                ],
+                "MET": [
+                    0.34,
+                    null
+                ],
+                "PHE": [
+                    0.78,
+                    null
+                ],
+                "THR": [
+                    0.45,
+                    null
+                ],
+                "TRP": [
+                    0.15,
+                    null
+                ],
+                "TYR": [
+                    0.4,
+                    null
+                ],
+                "VAL": [
+                    0.68,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Ayam Petelur Periode layer 2",
+            "jenis": "AYAM PETELUR",
+            "periode": "Layer 2",
+            "kebutuhan": {
+                "EM": [
+                    2650.0,
+                    null
+                ],
+                "PK": [
+                    15.5,
+                    null
+                ],
+                "LK": [
+                    4.0,
+                    6.0
+                ],
+                "SK": [
+                    4.0,
+                    6.0
+                ],
+                "CA": [
+                    3.5,
+                    3.8
+                ],
+                "P": [
+                    0.7,
+                    0.9
+                ],
+                "NA": [
+                    0.15,
+                    null
+                ],
+                "K": [
+                    0.25,
+                    null
+                ],
+                "CL": [
+                    0.12,
+                    null
+                ],
+                "MN": [
+                    30.0,
+                    null
+                ],
+                "ZN": [
+                    35.0,
+                    null
+                ],
+                "ARG": [
+                    0.83,
+                    null
+                ],
+                "CYS": [
+                    0.27,
+                    null
+                ],
+                "GLY": [
+                    0.28,
+                    null
+                ],
+                "HIS": [
+                    0.22,
+                    null
+                ],
+                "ILE": [
+                    0.5,
+                    null
+                ],
+                "LEU": [
+                    0.85,
+                    null
+                ],
+                "LYS": [
+                    0.6,
+                    null
+                ],
+                "MET": [
+                    0.25,
+                    null
+                ],
+                "PHE": [
+                    0.45,
+                    null
+                ],
+                "THR": [
+                    0.57,
+                    null
+                ],
+                "TRP": [
+                    0.14,
+                    null
+                ],
+                "TYR": [
+                    0.38,
+                    null
+                ],
+                "VAL": [
+                    0.52,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Ayam Pejantan",
+            "jenis": "AYAM PEJANTAN",
+            "periode": "Semua periode",
+            "kebutuhan": {
+                "EM": [
+                    2900.0,
+                    null
+                ],
+                "PK": [
+                    19.0,
+                    null
+                ],
+                "LK": [
+                    5.0,
+                    8.0
+                ],
+                "SK": [
+                    4.0,
+                    5.0
+                ],
+                "CA": [
+                    0.9,
+                    1.1
+                ],
+                "P": [
+                    0.6,
+                    0.8
+                ],
+                "NA": [
+                    0.15,
+                    null
+                ],
+                "K": [
+                    0.25,
+                    null
+                ],
+                "CL": [
+                    0.15,
+                    null
+                ],
+                "MN": [
+                    60.0,
+                    null
+                ],
+                "ZN": [
+                    40.0,
+                    null
+                ],
+                "ARG": [
+                    1.0,
+                    null
+                ],
+                "CYS": [
+                    0.28,
+                    null
+                ],
+                "GLY": [
+                    0.45,
+                    null
+                ],
+                "HIS": [
+                    0.26,
+                    null
+                ],
+                "ILE": [
+                    0.6,
+                    null
+                ],
+                "LEU": [
+                    1.1,
+                    null
+                ],
+                "LYS": [
+                    0.85,
+                    null
+                ],
+                "MET": [
+                    0.3,
+                    null
+                ],
+                "PHE": [
+                    0.54,
+                    null
+                ],
+                "THR": [
+                    0.68,
+                    null
+                ],
+                "TRP": [
+                    0.17,
+                    null
+                ],
+                "TYR": [
+                    0.46,
+                    null
+                ],
+                "VAL": [
+                    0.62,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Kalkun Periode Stater 1",
+            "jenis": "KALKUN",
+            "periode": "Starter 1",
+            "kebutuhan": {
+                "EM": [
+                    2800.0,
+                    null
+                ],
+                "PK": [
+                    28.0,
+                    null
+                ],
+                "LK": [
+                    5.0,
+                    8.0
+                ],
+                "SK": [
+                    3.0,
+                    5.0
+                ],
+                "CA": [
+                    1.2,
+                    null
+                ],
+                "P": [
+                    0.6,
+                    null
+                ],
+                "NA": [
+                    0.17,
+                    null
+                ],
+                "K": [
+                    0.7,
+                    null
+                ],
+                "CL": [
+                    0.15,
+                    null
+                ],
+                "MN": [
+                    60.0,
+                    null
+                ],
+                "ZN": [
+                    70.0,
+                    null
+                ],
+                "ARG": [
+                    1.6,
+                    null
+                ],
+                "CYS": [
+                    0.5,
+                    null
+                ],
+                "GLY": [
+                    0.75,
+                    null
+                ],
+                "HIS": [
+                    0.58,
+                    null
+                ],
+                "ILE": [
+                    1.1,
+                    null
+                ],
+                "LEU": [
+                    1.9,
+                    null
+                ],
+                "LYS": [
+                    1.6,
+                    null
+                ],
+                "MET": [
+                    0.55,
+                    null
+                ],
+                "PHE": [
+                    1.0,
+                    null
+                ],
+                "THR": [
+                    1.0,
+                    null
+                ],
+                "TRP": [
+                    0.26,
+                    null
+                ],
+                "TYR": [
+                    0.8,
+                    null
+                ],
+                "VAL": [
+                    1.2,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Kalkun Periode Stater 2",
+            "jenis": "KALKUN",
+            "periode": "Starter 2",
+            "kebutuhan": {
+                "EM": [
+                    2900.0,
+                    null
+                ],
+                "PK": [
+                    26.0,
+                    null
+                ],
+                "LK": [
+                    5.0,
+                    8.0
+                ],
+                "SK": [
+                    3.0,
+                    5.0
+                ],
+                "CA": [
+                    1.0,
+                    null
+                ],
+                "P": [
+                    0.5,
+                    null
+                ],
+                "NA": [
+                    0.15,
+                    null
+                ],
+                "K": [
+                    0.6,
+                    null
+                ],
+                "CL": [
+                    0.14,
+                    null
+                ],
+                "MN": [
+                    60.0,
+                    null
+                ],
+                "ZN": [
+                    65.0,
+                    null
+                ],
+                "ARG": [
+                    1.4,
+                    null
+                ],
+                "CYS": [
+                    0.5,
+                    null
+                ],
+                "GLY": [
+                    0.65,
+                    null
+                ],
+                "HIS": [
+                    0.5,
+                    null
+                ],
+                "ILE": [
+                    1.0,
+                    null
+                ],
+                "LEU": [
+                    1.75,
+                    null
+                ],
+                "LYS": [
+                    1.5,
+                    null
+                ],
+                "MET": [
+                    0.45,
+                    null
+                ],
+                "PHE": [
+                    0.9,
+                    null
+                ],
+                "THR": [
+                    0.95,
+                    null
+                ],
+                "TRP": [
+                    0.24,
+                    null
+                ],
+                "TYR": [
+                    0.7,
+                    null
+                ],
+                "VAL": [
+                    1.1,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Kalkun Periode Grower 1",
+            "jenis": "KALKUN",
+            "periode": "Grower 1",
+            "kebutuhan": {
+                "EM": [
+                    3000.0,
+                    null
+                ],
+                "PK": [
+                    22.0,
+                    null
+                ],
+                "LK": [
+                    5.0,
+                    8.0
+                ],
+                "SK": [
+                    3.0,
+                    5.0
+                ],
+                "CA": [
+                    0.85,
+                    null
+                ],
+                "P": [
+                    0.42,
+                    null
+                ],
+                "NA": [
+                    0.12,
+                    null
+                ],
+                "K": [
+                    0.5,
+                    null
+                ],
+                "CL": [
+                    0.14,
+                    null
+                ],
+                "MN": [
+                    60.0,
+                    null
+                ],
+                "ZN": [
+                    50.0,
+                    null
+                ],
+                "ARG": [
+                    1.1,
+                    null
+                ],
+                "CYS": [
+                    0.4,
+                    null
+                ],
+                "GLY": [
+                    0.55,
+                    null
+                ],
+                "HIS": [
+                    0.4,
+                    null
+                ],
+                "ILE": [
+                    0.8,
+                    null
+                ],
+                "LEU": [
+                    1.5,
+                    null
+                ],
+                "LYS": [
+                    1.3,
+                    null
+                ],
+                "MET": [
+                    0.4,
+                    null
+                ],
+                "PHE": [
+                    0.8,
+                    null
+                ],
+                "THR": [
+                    0.8,
+                    null
+                ],
+                "TRP": [
+                    0.2,
+                    null
+                ],
+                "TYR": [
+                    0.4,
+                    null
+                ],
+                "VAL": [
+                    0.9,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Kalkun Periode Grower 2",
+            "jenis": "KALKUN",
+            "periode": "Grower 2",
+            "kebutuhan": {
+                "EM": [
+                    3100.0,
+                    null
+                ],
+                "PK": [
+                    19.0,
+                    null
+                ],
+                "LK": [
+                    5.0,
+                    8.0
+                ],
+                "SK": [
+                    3.0,
+                    5.0
+                ],
+                "CA": [
+                    0.75,
+                    null
+                ],
+                "P": [
+                    0.38,
+                    null
+                ],
+                "NA": [
+                    0.12,
+                    null
+                ],
+                "K": [
+                    0.5,
+                    null
+                ],
+                "CL": [
+                    0.12,
+                    null
+                ],
+                "MN": [
+                    60.0,
+                    null
+                ],
+                "ZN": [
+                    40.0,
+                    null
+                ],
+                "ARG": [
+                    0.9,
+                    null
+                ],
+                "CYS": [
+                    0.3,
+                    null
+                ],
+                "GLY": [
+                    0.45,
+                    null
+                ],
+                "HIS": [
+                    0.3,
+                    null
+                ],
+                "ILE": [
+                    0.6,
+                    null
+                ],
+                "LEU": [
+                    1.25,
+                    null
+                ],
+                "LYS": [
+                    1.0,
+                    null
+                ],
+                "MET": [
+                    0.35,
+                    null
+                ],
+                "PHE": [
+                    0.7,
+                    null
+                ],
+                "THR": [
+                    0.75,
+                    null
+                ],
+                "TRP": [
+                    0.18,
+                    null
+                ],
+                "TYR": [
+                    0.3,
+                    null
+                ],
+                "VAL": [
+                    0.8,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Kalkun Periode Finisher 1",
+            "jenis": "KALKUN",
+            "periode": "Finisher 1",
+            "kebutuhan": {
+                "EM": [
+                    3200.0,
+                    null
+                ],
+                "PK": [
+                    16.5,
+                    null
+                ],
+                "LK": [
+                    5.0,
+                    8.0
+                ],
+                "SK": [
+                    3.0,
+                    5.0
+                ],
+                "CA": [
+                    0.65,
+                    null
+                ],
+                "P": [
+                    0.32,
+                    null
+                ],
+                "NA": [
+                    0.12,
+                    null
+                ],
+                "K": [
+                    0.4,
+                    null
+                ],
+                "CL": [
+                    0.12,
+                    null
+                ],
+                "MN": [
+                    60.0,
+                    null
+                ],
+                "ZN": [
+                    40.0,
+                    null
+                ],
+                "ARG": [
+                    0.75,
+                    null
+                ],
+                "CYS": [
+                    0.3,
+                    null
+                ],
+                "GLY": [
+                    0.35,
+                    null
+                ],
+                "HIS": [
+                    0.25,
+                    null
+                ],
+                "ILE": [
+                    0.5,
+                    null
+                ],
+                "LEU": [
+                    1.0,
+                    null
+                ],
+                "LYS": [
+                    0.8,
+                    null
+                ],
+                "MET": [
+                    0.25,
+                    null
+                ],
+                "PHE": [
+                    0.6,
+                    null
+                ],
+                "THR": [
+                    0.6,
+                    null
+                ],
+                "TRP": [
+                    0.15,
+                    null
+                ],
+                "TYR": [
+                    0.3,
+                    null
+                ],
+                "VAL": [
+                    0.7,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Kalkun Periode Finisher 2",
+            "jenis": "KALKUN",
+            "periode": "Finisher 2",
+            "kebutuhan": {
+                "EM": [
+                    3300.0,
+                    null
+                ],
+                "PK": [
+                    14.0,
+                    null
+                ],
+                "LK": [
+                    5.0,
+                    8.0
+                ],
+                "SK": [
+                    3.0,
+                    5.0
+                ],
+                "CA": [
+                    0.55,
+                    null
+                ],
+                "P": [
+                    0.28,
+                    null
+                ],
+                "NA": [
+                    0.12,
+                    null
+                ],
+                "K": [
+                    0.4,
+                    null
+                ],
+                "CL": [
+                    0.12,
+                    null
+                ],
+                "MN": [
+                    60.0,
+                    null
+                ],
+                "ZN": [
+                    40.0,
+                    null
+                ],
+                "ARG": [
+                    0.6,
+                    null
+                ],
+                "CYS": [
+                    0.2,
+                    null
+                ],
+                "GLY": [
+                    0.25,
+                    null
+                ],
+                "HIS": [
+                    0.2,
+                    null
+                ],
+                "ILE": [
+                    0.45,
+                    null
+                ],
+                "LEU": [
+                    0.8,
+                    null
+                ],
+                "LYS": [
+                    0.65,
+                    null
+                ],
+                "MET": [
+                    0.25,
+                    null
+                ],
+                "PHE": [
+                    0.5,
+                    null
+                ],
+                "THR": [
+                    0.5,
+                    null
+                ],
+                "TRP": [
+                    0.13,
+                    null
+                ],
+                "TYR": [
+                    0.4,
+                    null
+                ],
+                "VAL": [
+                    0.6,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Kalkun Periode Layer",
+            "jenis": "KALKUN",
+            "periode": "Layer",
+            "kebutuhan": {
+                "EM": [
+                    2900.0,
+                    null
+                ],
+                "PK": [
+                    14.0,
+                    null
+                ],
+                "LK": [
+                    4.0,
+                    6.0
+                ],
+                "SK": [
+                    4.0,
+                    6.0
+                ],
+                "CA": [
+                    2.25,
+                    null
+                ],
+                "P": [
+                    0.35,
+                    null
+                ],
+                "NA": [
+                    0.12,
+                    null
+                ],
+                "K": [
+                    0.6,
+                    null
+                ],
+                "CL": [
+                    0.12,
+                    null
+                ],
+                "MN": [
+                    60.0,
+                    null
+                ],
+                "ZN": [
+                    65.0,
+                    null
+                ],
+                "ARG": [
+                    0.6,
+                    null
+                ],
+                "CYS": [
+                    0.2,
+                    null
+                ],
+                "GLY": [
+                    0.25,
+                    null
+                ],
+                "HIS": [
+                    0.3,
+                    null
+                ],
+                "ILE": [
+                    0.5,
+                    null
+                ],
+                "LEU": [
+                    0.5,
+                    null
+                ],
+                "LYS": [
+                    0.6,
+                    null
+                ],
+                "MET": [
+                    0.2,
+                    null
+                ],
+                "PHE": [
+                    0.55,
+                    null
+                ],
+                "THR": [
+                    0.45,
+                    null
+                ],
+                "TRP": [
+                    0.13,
+                    null
+                ],
+                "TYR": [
+                    0.45,
+                    null
+                ],
+                "VAL": [
+                    0.58,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Angsa Periode stater",
+            "jenis": "ANGSA",
+            "periode": "Starter",
+            "kebutuhan": {
+                "EM": [
+                    2900.0,
+                    null
+                ],
+                "PK": [
+                    20.0,
+                    null
+                ],
+                "LK": [
+                    5.0,
+                    8.0
+                ],
+                "SK": [
+                    3.0,
+                    5.0
+                ],
+                "CA": [
+                    0.65,
+                    null
+                ],
+                "P": [
+                    0.3,
+                    null
+                ],
+                "LYS": [
+                    1.0,
+                    null
+                ],
+                "MET": [
+                    0.5,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Angsa Periode Finisher",
+            "jenis": "ANGSA",
+            "periode": "Finisher",
+            "kebutuhan": {
+                "EM": [
+                    3000.0,
+                    null
+                ],
+                "PK": [
+                    15.0,
+                    null
+                ],
+                "LK": [
+                    5.0,
+                    8.0
+                ],
+                "SK": [
+                    3.0,
+                    5.0
+                ],
+                "CA": [
+                    0.6,
+                    null
+                ],
+                "P": [
+                    0.3,
+                    null
+                ],
+                "LYS": [
+                    0.85,
+                    null
+                ],
+                "MET": [
+                    0.5,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Itik Periode Stater",
+            "jenis": "ITIK",
+            "periode": "Starter",
+            "kebutuhan": {
+                "EM": [
+                    2900.0,
+                    null
+                ],
+                "PK": [
+                    22.0,
+                    null
+                ],
+                "LK": [
+                    5.0,
+                    8.0
+                ],
+                "SK": [
+                    3.0,
+                    5.0
+                ],
+                "CA": [
+                    0.65,
+                    null
+                ],
+                "P": [
+                    0.4,
+                    null
+                ],
+                "NA": [
+                    0.15,
+                    null
+                ],
+                "CL": [
+                    0.12,
+                    null
+                ],
+                "ZN": [
+                    60.0,
+                    null
+                ],
+                "ARG": [
+                    1.1,
+                    null
+                ],
+                "CYS": [
+                    0.3,
+                    null
+                ],
+                "ILE": [
+                    0.63,
+                    null
+                ],
+                "LEU": [
+                    1.26,
+                    null
+                ],
+                "LYS": [
+                    0.9,
+                    null
+                ],
+                "MET": [
+                    0.4,
+                    null
+                ],
+                "TRP": [
+                    0.23,
+                    null
+                ],
+                "VAL": [
+                    0.78,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Itik Periode Grower",
+            "jenis": "ITIK",
+            "periode": "Grower",
+            "kebutuhan": {
+                "EM": [
+                    3000.0,
+                    null
+                ],
+                "PK": [
+                    16.0,
+                    null
+                ],
+                "LK": [
+                    5.0,
+                    8.0
+                ],
+                "SK": [
+                    3.0,
+                    5.0
+                ],
+                "CA": [
+                    0.6,
+                    null
+                ],
+                "P": [
+                    0.3,
+                    null
+                ],
+                "NA": [
+                    0.15,
+                    null
+                ],
+                "CL": [
+                    0.12,
+                    null
+                ],
+                "ARG": [
+                    1.0,
+                    null
+                ],
+                "CYS": [
+                    0.25,
+                    null
+                ],
+                "ILE": [
+                    0.46,
+                    null
+                ],
+                "LEU": [
+                    0.91,
+                    null
+                ],
+                "LYS": [
+                    0.65,
+                    null
+                ],
+                "MET": [
+                    0.3,
+                    null
+                ],
+                "TRP": [
+                    0.17,
+                    null
+                ],
+                "VAL": [
+                    0.56,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Itik Periode Layer",
+            "jenis": "ITIK",
+            "periode": "Layer",
+            "kebutuhan": {
+                "EM": [
+                    2850.0,
+                    null
+                ],
+                "PK": [
+                    15.0,
+                    null
+                ],
+                "LK": [
+                    4.0,
+                    6.0
+                ],
+                "SK": [
+                    4.0,
+                    6.0
+                ],
+                "CA": [
+                    2.75,
+                    null
+                ],
+                "P": [
+                    0.4,
+                    null
+                ],
+                "NA": [
+                    0.15,
+                    null
+                ],
+                "CL": [
+                    0.12,
+                    null
+                ],
+                "CYS": [
+                    0.23,
+                    null
+                ],
+                "ILE": [
+                    0.38,
+                    null
+                ],
+                "LEU": [
+                    0.76,
+                    null
+                ],
+                "LYS": [
+                    0.6,
+                    null
+                ],
+                "MET": [
+                    0.27,
+                    null
+                ],
+                "TRP": [
+                    0.14,
+                    null
+                ],
+                "VAL": [
+                    0.47,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Puyuh Periode Stater",
+            "jenis": "PUYUH",
+            "periode": "Starter",
+            "kebutuhan": {
+                "EM": [
+                    2900.0,
+                    null
+                ],
+                "PK": [
+                    24.0,
+                    null
+                ],
+                "LK": [
+                    5.0,
+                    8.0
+                ],
+                "SK": [
+                    3.0,
+                    5.0
+                ],
+                "CA": [
+                    0.8,
+                    null
+                ],
+                "P": [
+                    0.3,
+                    null
+                ],
+                "NA": [
+                    0.15,
+                    null
+                ],
+                "K": [
+                    0.4,
+                    null
+                ],
+                "CL": [
+                    0.14,
+                    null
+                ],
+                "MN": [
+                    60.0,
+                    null
+                ],
+                "ZN": [
+                    25.0,
+                    null
+                ],
+                "ARG": [
+                    1.25,
+                    null
+                ],
+                "CYS": [
+                    0.25,
+                    null
+                ],
+                "GLY": [
+                    0.9,
+                    null
+                ],
+                "HIS": [
+                    0.36,
+                    null
+                ],
+                "ILE": [
+                    0.98,
+                    null
+                ],
+                "LEU": [
+                    1.69,
+                    null
+                ],
+                "LYS": [
+                    1.3,
+                    null
+                ],
+                "MET": [
+                    0.5,
+                    null
+                ],
+                "PHE": [
+                    0.96,
+                    null
+                ],
+                "THR": [
+                    1.02,
+                    null
+                ],
+                "TRP": [
+                    0.22,
+                    null
+                ],
+                "TYR": [
+                    0.84,
+                    null
+                ],
+                "VAL": [
+                    0.95,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Puyuh Periode Layer",
+            "jenis": "PUYUH",
+            "periode": "Layer",
+            "kebutuhan": {
+                "EM": [
+                    2900.0,
+                    null
+                ],
+                "PK": [
+                    20.0,
+                    null
+                ],
+                "LK": [
+                    4.0,
+                    6.0
+                ],
+                "SK": [
+                    4.0,
+                    6.0
+                ],
+                "CA": [
+                    2.5,
+                    null
+                ],
+                "P": [
+                    0.35,
+                    null
+                ],
+                "NA": [
+                    0.15,
+                    null
+                ],
+                "K": [
+                    0.4,
+                    null
+                ],
+                "CL": [
+                    0.14,
+                    null
+                ],
+                "MN": [
+                    60.0,
+                    null
+                ],
+                "ZN": [
+                    50.0,
+                    null
+                ],
+                "ARG": [
+                    1.26,
+                    null
+                ],
+                "CYS": [
+                    0.25,
+                    null
+                ],
+                "GLY": [
+                    0.92,
+                    null
+                ],
+                "HIS": [
+                    0.42,
+                    null
+                ],
+                "ILE": [
+                    0.9,
+                    null
+                ],
+                "LEU": [
+                    1.42,
+                    null
+                ],
+                "LYS": [
+                    1.0,
+                    null
+                ],
+                "MET": [
+                    0.45,
+                    null
+                ],
+                "PHE": [
+                    0.78,
+                    null
+                ],
+                "THR": [
+                    0.74,
+                    null
+                ],
+                "TRP": [
+                    0.19,
+                    null
+                ],
+                "TYR": [
+                    0.62,
+                    null
+                ],
+                "VAL": [
+                    0.92,
+                    null
+                ]
+            }
+        },
+        {
+            "nama_asli": "Ayam Buras",
+            "jenis": "AYAM BURAS",
+            "periode": "Semua periode",
+            "kebutuhan": {
+                "EM": [
+                    2500.0,
+                    null
+                ],
+                "PK": [
+                    12.0,
+                    null
+                ],
+                "LK": [
+                    4.0,
+                    6.0
+                ],
+                "SK": [
+                    5.0,
+                    7.0
+                ],
+                "CA": [
+                    0.9,
+                    1.1
+                ],
+                "P": [
+                    0.7,
+                    0.9
+                ]
+            }
+        },
+        {
+            "nama_asli": "Ayam Aduan Periode Stater",
+            "jenis": "AYAM ADUAN",
+            "periode": "Starter",
+            "kebutuhan": {
+                "EM": [
+                    2900.0,
+                    null
+                ],
+                "PK": [
+                    20.0,
+                    null
+                ],
+                "LK": [
+                    4.0,
+                    7.0
+                ],
+                "SK": [
+                    3.0,
+                    6.0
+                ],
+                "CA": [
+                    0.9,
+                    1.1
+                ],
+                "P": [
+                    0.7,
+                    0.9
+                ]
+            }
+        },
+        {
+            "nama_asli": "Ayam Aduan Periode Grower",
+            "jenis": "AYAM ADUAN",
+            "periode": "Grower",
+            "kebutuhan": {
+                "EM": [
+                    2650.0,
+                    null
+                ],
+                "PK": [
+                    16.0,
+                    null
+                ],
+                "LK": [
+                    4.0,
+                    7.0
+                ],
+                "SK": [
+                    3.0,
+                    6.0
+                ],
+                "CA": [
+                    0.9,
+                    1.1
+                ],
+                "P": [
+                    0.7,
+                    0.9
+                ]
+            }
+        },
+        {
+            "nama_asli": "Ayam Aduan Dewasa",
+            "jenis": "AYAM ADUAN",
+            "periode": "Dewasa",
+            "kebutuhan": {
+                "EM": [
+                    2700.0,
+                    null
+                ],
+                "PK": [
+                    15.0,
+                    null
+                ],
+                "LK": [
+                    4.0,
+                    7.0
+                ],
+                "SK": [
+                    3.0,
+                    6.0
+                ],
+                "CA": [
+                    0.9,
+                    1.1
+                ],
+                "P": [
+                    0.7,
+                    0.9
+                ]
+            }
+        }
+    ],
+    "catatan": [
+        "Mangan Sulfat (MnSO4·H2O): MN 36.4 pada kolom ppm dibaca sebagai % → 364000 ppm.",
+        "Minyak Kelapa: PK 0 tetapi tercantum asam amino (ARG, ILE, LEU, LYS, MET, PHE, THR, TRP, TYR, VAL) — kemungkinan salinan baris bergeser; asam amino di-nol-kan."
+    ]
+}

@@ -80,7 +80,9 @@ export default (cfg) => ({
     jumlahKg: cfg.jumlahKgDefault,
     items: [],
     filterKategori: '',
+    filterSumber: '',
     cari: '',
+    presetKelompok: null,
     snapshot: null,
     snapshotError: null,
     loadingSnapshot: false,
@@ -101,6 +103,7 @@ export default (cfg) => ({
             this.jumlahKg = pre.jumlah_kg;
             this.namaDefault = pre.nama;
             this.items = pre.items.map((i) => ({ bahan_id: i.bahan_id, harga: i.harga, min: i.min, max: i.max }));
+            this.presetKelompok = this.kelompokFase;
             pre.items.forEach((i) => { this.trial.komposisi[i.bahan_id] = Number(i.persen) || 0; });
             this.loadKebutuhan(pre.kebutuhan);
         } else if (this.ternakList.length) {
@@ -120,7 +123,14 @@ export default (cfg) => ({
     get katalogTampil() {
         const q = this.cari.toLowerCase();
         return this.katalog.filter((b) => (!this.filterKategori || b.kategori === this.filterKategori)
+            && (!this.filterSumber || b.sumber === this.filterSumber)
             && (!q || b.nama.toLowerCase().includes(q) || b.kode.toLowerCase().includes(q)));
+    },
+    get sumberList() { return [...new Set(this.katalog.map((b) => b.sumber).filter(Boolean))].sort(); },
+    // Fase dari tabel P3UB memakai bahan P3UB; fase lain memakai bahan non-P3UB.
+    get kelompokFase() {
+        const f = this.ternak?.fase?.find((x) => x.id === Number(this.faseId));
+        return f?.nama_fase?.endsWith('(P3UB)') ? 'P3UB' : 'umum';
     },
     bahanById(id) { return this.katalog.find((b) => b.id === Number(id)); },
     isSelected(id) { return this.items.some((i) => i.bahan_id === id); },
@@ -144,7 +154,7 @@ export default (cfg) => ({
             min: ov[k.nutrisi_id] ? ov[k.nutrisi_id].min : k.min,
             max: ov[k.nutrisi_id] ? ov[k.nutrisi_id].max : k.max,
         }));
-        if (!this.items.length) this.presetBahan();
+        if (!override && (!this.items.length || this.presetKelompok !== this.kelompokFase)) this.presetBahan();
         this.lp.hasil = null;
         this.refreshSnapshot();
     },
@@ -154,8 +164,12 @@ export default (cfg) => ({
     // ---------- langkah 2: bahan ----------
     presetBahan() {
         const rum = this.ternak?.jenis_ternak === 'ruminansia';
+        const p3ub = this.kelompokFase === 'P3UB';
+        this.presetKelompok = this.kelompokFase;
         this.items = this.katalog
-            .filter((b) => rum ? b.kategori !== 'asam_amino' && !['PR-03', 'EN-06'].includes(b.kode)
+            .filter((b) => (b.sumber === 'P3UB') === p3ub)
+            .filter((b) => p3ub ? !/konsentrat/i.test(b.nama)
+                : rum ? b.kategori !== 'asam_amino' && !['PR-03', 'EN-06'].includes(b.kode)
                                : b.kategori !== 'hijauan' && !['TB-01', 'PR-07'].includes(b.kode))
             .map((b) => ({ bahan_id: b.id, harga: b.harga, min: b.min, max: b.max }));
         this.changed();

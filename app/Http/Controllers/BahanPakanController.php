@@ -128,9 +128,9 @@ class BahanPakanController extends Controller
             'nutrisi.*.referensi_id' => ['nullable', 'exists:referensi,id'],
             'nutrisi.*.sumber_ref' => ['nullable', 'string', 'max:255'],
             'nutrisi.*.terverifikasi' => ['nullable', 'boolean'],
-            "nutrisi.{$bkId}.nilai" => ['required', 'numeric', 'gt:0', 'max:100'],
+            "nutrisi.{$bkId}.nilai" => ['required_if:basis,DM', 'nullable', 'numeric', 'gt:0', 'max:100'],
         ], [
-            "nutrisi.{$bkId}.nilai.required" => 'Nilai BK wajib diisi (dasar konversi As-Fed/Dry Matter).',
+            "nutrisi.{$bkId}.nilai.required_if" => 'Nilai BK wajib diisi untuk data berbasis bahan kering (dasar konversi As-Fed/Dry Matter).',
         ]);
 
         if (! $v['referensi_id'] && blank($v['sumber'] ?? null)) {

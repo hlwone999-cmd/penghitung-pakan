@@ -73,8 +73,8 @@ class NutrientCalculatorTest extends TestCase
 
         $this->assertFalse($em['lengkap']);
         $this->assertSame(['Rumput'], $em['tidak_tersedia']);
-        $this->assertNotEmpty(array_filter($r['peringatan'], fn ($p) => str_contains($p, 'EM tidak tersedia')));
-        $this->assertNotEmpty(array_filter($r['peringatan'], fn ($p) => str_contains($p, 'PK belum terverifikasi')));
+        $this->assertNotEmpty(array_filter($r['peringatan'], fn ($p) => str_contains($p, 'tidak tersedia pada') && str_contains($p, 'EM')));
+        $this->assertNotEmpty(array_filter($r['peringatan'], fn ($p) => str_contains($p, 'belum terverifikasi') && str_contains($p, 'PK')));
     }
 
     public function test_total_bukan_100_tidak_memenuhi(): void

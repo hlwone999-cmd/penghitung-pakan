@@ -5,6 +5,7 @@ $eb = fn ($f) => $f->hasil_data['evaluasi'];
 $persen = fn ($f, $kode) => collect($eb($f)['bahan'])->firstWhere('kode', $kode)['persen'] ?? 0;
 $nut = fn ($f, $kode) => collect($eb($f)['nutrisi'])->firstWhere('kode', $kode);
 $diff = function ($v, $b, $d = 2, $inverse = false) use ($A) {
+    if ($v === null || $b === null) return '';
     $x = round($v - $b, 4);
     if (abs($x) < 1e-4) return '';
     $cls = (($x > 0) !== $inverse) ? 'text-rose-600' : 'text-emerald-700';

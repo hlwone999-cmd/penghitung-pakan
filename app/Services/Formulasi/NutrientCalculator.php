@@ -74,7 +74,7 @@ class NutrientCalculator
             str_starts_with($s, 'kkal') || str_starts_with($s, 'kcal') => [1.0, 'kkal'],
             str_starts_with($s, 'mcal') => [1.0, 'Mcal'],
             str_starts_with($s, 'mj') => [1.0, 'MJ'],
-            str_starts_with($s, 'mg') => [1.0, 'mg'],
+            str_starts_with($s, 'mg') || $s === 'ppm' => [1.0, 'mg'],
             str_starts_with($s, 'g/kg') => [1.0, 'g'],
             str_starts_with($s, 'iu') => [1.0, 'IU'],
             default => [1.0, $satuan],
@@ -116,8 +116,23 @@ class NutrientCalculator
         $sumAf = array_sum($massAf);
         $sumDm = array_sum($massDm);
 
+        // Bahan terpakai tanpa data BK (mis. data P3UB yang hanya as-fed):
+        // konversi ke bahan kering tidak dapat dihitung, BUKAN diasumsikan.
+        $tanpaBk = [];
+        foreach ($bahanList as $b) {
+            if (($komposisi[$b['id']] ?? 0) > self::TOL && self::bk($b) === null) {
+                $tanpaBk[] = $b['nama'];
+            }
+        }
+        $hilangPerBahan = [];
+        $belumPerBahan = [];
+        $bkDiketahui = $tanpaBk === [];
+        if (! $bkDiketahui) {
+            $peringatan[] = 'BK tidak tersedia untuk: '.implode(', ', $tanpaBk).' — nilai basis bahan kering (DM) tidak dapat dihitung.';
+        }
+
         // BK ransum (as-fed).
-        $bkRansum = $sumAf > 0 ? $sumDm / $sumAf * 100 : 0.0;
+        $bkRansum = $bkDiketahui ? ($sumAf > 0 ? $sumDm / $sumAf * 100 : 0.0) : null;
 
         // Baris bahan.
         $rowsBahan = [];
@@ -138,7 +153,7 @@ class NutrientCalculator
                 'kategori' => $b['kategori'] ?? null,
                 'persen' => $this->r($p),
                 'persen_af' => $this->r($pctAf),
-                'persen_bk' => $this->r($pctDm),
+                'persen_bk' => $bkDiketahui ? $this->r($pctDm) : null,
                 'berat_kg' => $this->r($berat),
                 'harga_per_kg' => $this->r((float) $b['harga']),
                 'biaya' => $this->r($biaya),
@@ -168,6 +183,7 @@ class NutrientCalculator
             $nilaiBasis = 0.0;
             $hilang = [];
             $belumVerif = [];
+            $sensitivitas = 0.0; // Σ|nilai bahan| → efek pembulatan komposisi (4 desimal %)
             foreach ($bahanList as $b) {
                 $p = max(0.0, (float) ($komposisi[$b['id']] ?? 0));
                 if ($p <= self::TOL) {
@@ -183,15 +199,17 @@ class NutrientCalculator
                     $belumVerif[] = $b['nama'];
                 }
                 $nilaiBasis += $p / 100 * $v;
+                $sensitivitas += abs($v);
             }
+            $tolBulat = $sensitivitas * 1e-6;
 
             if ($kode === self::BK) {
                 $nilaiAf = $bkRansum;
-                $nilaiDm = 100.0;
+                $nilaiDm = $bkDiketahui ? 100.0 : null;
                 $nilaiBanding = $bkRansum; // BK dibandingkan sebagai % as-fed
             } elseif ($basis === 'AF') {
                 $nilaiAf = $nilaiBasis;
-                $nilaiDm = $bkRansum > 0 ? $nilaiBasis / ($bkRansum / 100) : 0.0;
+                $nilaiDm = $bkRansum === null ? null : ($bkRansum > 0 ? $nilaiBasis / ($bkRansum / 100) : 0.0);
                 $nilaiBanding = $nilaiAf;
             } else {
                 $nilaiDm = $nilaiBasis;
@@ -205,11 +223,15 @@ class NutrientCalculator
             $max = $req['max'] ?? null;
             $status = null;
             $selisih = null;
-            if ($req && ($min !== null || $max !== null)) {
-                if ($min !== null && $nilaiBanding < $min - $this->tol($min)) {
+            if ($req && ($min !== null || $max !== null) && $nilaiBanding === null) {
+                $memenuhi = false;
+                $status = 'kurang';
+                $peringatan[] = "Kebutuhan {$kode} tidak dapat diperiksa karena data BK bahan tidak lengkap.";
+            } elseif ($req && ($min !== null || $max !== null)) {
+                if ($min !== null && $nilaiBanding < $min - max($this->tol($min), $tolBulat)) {
                     $status = 'kurang';
                     $selisih = $nilaiBanding - $min;
-                } elseif ($max !== null && $nilaiBanding > $max + $this->tol($max)) {
+                } elseif ($max !== null && $nilaiBanding > $max + max($this->tol($max), $tolBulat)) {
                     $status = 'lebih';
                     $selisih = $nilaiBanding - $max;
                 } else {
@@ -219,11 +241,11 @@ class NutrientCalculator
                 if ($status !== 'ok') {
                     $memenuhi = false;
                 }
-                if ($hilang) {
-                    $peringatan[] = "Nilai {$kode} tidak tersedia untuk: ".implode(', ', $hilang).' (dihitung 0, hasil tidak lengkap).';
+                foreach ($hilang as $nb) {
+                    $hilangPerBahan[$nb][] = $kode;
                 }
-                if ($belumVerif) {
-                    $peringatan[] = "Nilai {$kode} belum terverifikasi untuk: ".implode(', ', $belumVerif).'.';
+                foreach ($belumVerif as $nb) {
+                    $belumPerBahan[$nb][] = $kode;
                 }
             }
 
@@ -231,10 +253,10 @@ class NutrientCalculator
                 'kode' => $kode,
                 'nama' => $n['nama'],
                 'satuan' => $n['satuan'],
-                'nilai' => $this->r($nilaiBanding),
-                'nilai_af' => $this->r($nilaiAf),
-                'nilai_bk' => $this->r($nilaiDm),
-                'total' => $this->r($nilaiAf * $jumlahKg / $pembagi),
+                'nilai' => $this->rn($nilaiBanding),
+                'nilai_af' => $this->rn($nilaiAf),
+                'nilai_bk' => $this->rn($nilaiDm),
+                'total' => $nilaiAf === null ? null : $this->r($nilaiAf * $jumlahKg / $pembagi),
                 'satuan_total' => $satTotal,
                 'min' => $min,
                 'max' => $max,
@@ -247,16 +269,26 @@ class NutrientCalculator
 
         $biayaAf = $jumlahKg > 0 ? $totalBiaya / $jumlahKg : 0.0;
 
+        // Ringkas per bahan agar tidak menjadi satu peringatan per nutrisi.
+        foreach ($hilangPerBahan as $nb => $kodes) {
+            $peringatan[] = "Data tidak tersedia pada {$nb}: ".implode(', ', $kodes).' (dihitung 0, hasil tidak lengkap).';
+        }
+        if ($belumPerBahan) {
+            $peringatan[] = 'Nilai nutrisi belum terverifikasi dipakai dari: '.implode('; ', array_map(
+                fn ($nb, $kodes) => $nb.' ('.implode(', ', $kodes).')', array_keys($belumPerBahan), $belumPerBahan
+            )).'.';
+        }
+
         return [
             'basis' => $basis,
             'jumlah_kg' => $jumlahKg,
             'total_persen' => $this->r($total),
-            'bk_ransum' => $this->r($bkRansum),
+            'bk_ransum' => $this->rn($bkRansum),
             'bahan' => $rowsBahan,
             'nutrisi' => $rowsNutrisi,
             'biaya' => [
                 'per_kg_af' => $this->r($biayaAf),
-                'per_kg_bk' => $this->r($bkRansum > 0 ? $biayaAf / ($bkRansum / 100) : 0.0),
+                'per_kg_bk' => $bkRansum === null ? null : $this->r($bkRansum > 0 ? $biayaAf / ($bkRansum / 100) : 0.0),
                 'per_kg_basis' => $this->r($biayaBasis),
                 'total' => $this->r($totalBiaya),
             ],
@@ -268,6 +300,11 @@ class NutrientCalculator
     private function tol(float $ref): float
     {
         return max(1e-4, abs($ref) * 1e-6);
+    }
+
+    private function rn(?float $v): ?float
+    {
+        return $v === null ? null : $this->r($v);
     }
 
     private function r(float $v): float

@@ -33,9 +33,16 @@ class FormulasiTest extends TestCase
     private function items(FaseProduksi $fase): array
     {
         $rum = $fase->ternak->jenis_ternak === 'ruminansia';
+        $p3ub = str_ends_with($fase->nama_fase, '(P3UB)');
 
-        return BahanPakan::with('kategori')->get()->filter(function ($b) use ($rum) {
+        return BahanPakan::with('kategori')->get()->filter(function ($b) use ($rum, $p3ub) {
             $k = $b->kategori->kode;
+            if (($b->sumber === 'P3UB') !== $p3ub) {
+                return false;
+            }
+            if ($p3ub) {
+                return ! str_contains($b->nama, 'Konsentrat');
+            }
 
             return $rum ? $k !== 'asam_amino' && ! in_array($b->kode, ['PR-03', 'EN-06'])
                         : $k !== 'hijauan' && ! in_array($b->kode, ['TB-01', 'PR-07']);
