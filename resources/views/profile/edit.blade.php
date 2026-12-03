@@ -1,5 +1,5 @@
 <x-app-layout title="Profil">
-    <h1 class="page-title mb-6">Profil Saya</h1>
+    <h1 class="page-title mb-6">Profil <span class="page-title-accent">saya</span></h1>
 
     <div class="">
         <div class="max-w-3xl space-y-6">

@@ -1,5 +1,5 @@
 <x-app-layout title="Peran & Izin">
-    <div class="mb-6"><h1 class="page-title">Peran &amp; Hak Akses</h1><p class="muted">Centang izin per modul untuk setiap peran. Perubahan langsung berlaku dan tercatat di audit log.</p></div>
+    <div class="mb-6"><h1 class="page-title">Peran &amp; <span class="page-title-accent">hak akses</span></h1><p class="muted mt-2">Centang izin per modul untuk setiap peran. Perubahan langsung berlaku dan tercatat di audit log.</p></div>
     <div class="grid gap-6 lg:grid-cols-2 2xl:grid-cols-3">
         @foreach ($roles as $role)
             <form method="POST" action="{{ route('admin.roles.update', $role) }}" class="card card-body">@csrf @method('PUT')

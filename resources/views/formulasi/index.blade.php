@@ -11,20 +11,20 @@
     </form>
     <form method="GET" action="{{ route('perbandingan.bandingkan') }}" x-data="{ n: 0 }">
         <div class="card overflow-x-auto">
-            <table class="table-std">
+            <table class="table-std table-cards">
                 <thead><tr><th class="w-8"></th><th>Formulasi</th><th>Ternak / Fase</th><th>Metode</th><th>Status</th><th class="num">Biaya/kg AF</th><th class="num">Biaya/kg BK</th><th>Penyusun</th><th>Tanggal</th></tr></thead>
                 <tbody>
                 @forelse ($formulasi as $f)
                     <tr>
-                        <td><input type="checkbox" name="ids[]" value="{{ $f->id }}" class="rounded text-leaf-700" @change="n += $event.target.checked ? 1 : -1"></td>
-                        <td class="min-w-[12rem]"><a href="{{ route('formulasi.show', $f) }}" class="font-semibold hover:underline">{{ $f->nama }}</a><div class="font-mono text-xs text-ink-600">FF-{{ str_pad($f->id, 4, '0', STR_PAD_LEFT) }}</div></td>
-                        <td>{{ $f->snapshot_data['ternak']['nama'] ?? '-' }}<div class="text-xs text-ink-600">{{ $f->snapshot_data['fase']['nama_fase'] ?? '' }}</div></td>
-                        <td><x-metode-badge :metode="$f->metode"/></td>
-                        <td><x-status-badge :status="$f->status"/></td>
-                        <td class="num">{{ \App\Support\Angka::rp($f->biaya_per_kg) }}</td>
-                        <td class="num">{{ \App\Support\Angka::rp($f->biaya_per_kg_bk) }}</td>
-                        <td class="text-xs">{{ $f->user?->name }}</td>
-                        <td class="text-xs whitespace-nowrap">{{ $f->created_at->format('d/m/Y H:i') }}</td>
+                        <td class="cell-check"><input type="checkbox" name="ids[]" value="{{ $f->id }}" class="h-5 w-5" @change="n += $event.target.checked ? 1 : -1"></td>
+                        <td class="cell-main min-w-[12rem]"><a href="{{ route('formulasi.show', $f) }}" class="font-semibold hover:underline">{{ $f->nama }}</a><div class="font-mono text-xs text-ink-600">FF-{{ str_pad($f->id, 4, '0', STR_PAD_LEFT) }}</div></td>
+                        <td data-label="Ternak"><span>{{ $f->snapshot_data['ternak']['nama'] ?? '-' }}<div class="text-xs text-ink-600">{{ $f->snapshot_data['fase']['nama_fase'] ?? '' }}</div></span></td>
+                        <td data-label="Metode"><x-metode-badge :metode="$f->metode"/></td>
+                        <td data-label="Status"><x-status-badge :status="$f->status"/></td>
+                        <td class="num" data-label="Biaya/kg AF">{{ \App\Support\Angka::rp($f->biaya_per_kg) }}</td>
+                        <td class="num" data-label="Biaya/kg BK">{{ \App\Support\Angka::rp($f->biaya_per_kg_bk) }}</td>
+                        <td class="text-xs" data-label="Penyusun">{{ $f->user?->name }}</td>
+                        <td class="text-xs whitespace-nowrap" data-label="Tanggal">{{ $f->created_at->format('d/m/Y H:i') }}</td>
                     </tr>
                 @empty
                     <tr><td colspan="9" class="py-10 text-center text-ink-600">Belum ada formulasi tersimpan.</td></tr>

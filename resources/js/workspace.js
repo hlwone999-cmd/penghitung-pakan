@@ -1,10 +1,11 @@
 import axios from 'axios';
 import Chart from 'chart.js/auto';
 import { evaluate, nilaiBasis, hargaBasis, fmt, rp } from './calculator';
-import { petaVisual } from './visual';
+import { petaVisual, monogram } from './visual';
 
 // Objek Chart.js disimpan di luar state Alpine agar tidak dibungkus proxy reaktif.
 const charts = {};
+const visualCache = { kunci: null, peta: {} };
 let snapshotTimer = null;
 
 function drawFulfillment(key, canvas, evaluasi, label) {
@@ -139,12 +140,19 @@ export default (cfg) => ({
 
     // ---------- identitas visual (desain) ----------
     get visual() {
-        return petaVisual(this.items.map((i) => {
-            const b = this.bahanById(i.bahan_id);
-            return { id: i.bahan_id, nama: b?.nama ?? '', kategori: b?.kategori };
-        }));
+        // Di-cache per susunan bahan: dipanggil per baris/sel, jadi jangan hitung ulang tiap kali.
+        const kunci = this.items.map((i) => i.bahan_id).join(',');
+        if (visualCache.kunci !== kunci) {
+            visualCache.kunci = kunci;
+            visualCache.peta = petaVisual(this.items.map((i) => {
+                const b = this.bahanById(i.bahan_id);
+                return { id: i.bahan_id, nama: b?.nama ?? '', kategori: b?.kategori };
+            }));
+        }
+        return visualCache.peta;
     },
     vis(id) { return this.visual[id] ?? { bg: '#9aa3aa', fg: '#fff', mono: '?' }; },
+    monoBahan(b) { return this.visual[b.id]?.mono ?? monogram(b.nama); },
     tileStyle(id) { const v = this.vis(id); return `background-color:${v.bg};color:${v.fg}`; },
     /** Segmen "isi karung": bahan berpersen > 0, urut sesuai daftar bahan. */
     segmen(komposisi) {

@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "FeedFormulation — Formulasi Ransum Ternak",
+  "short_name": "FeedForm",
+  "description": "Formulasi ransum ternak presisi: Linear Programming, Trial & Error, perbandingan, dan laporan PDF/Excel.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/?sumber=aplikasi",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#12212c",
+  "theme_color": "#12212c",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Formulasi baru", "short_name": "Formulasi", "url": "/formulasi/baru", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Bahan pakan", "short_name": "Bahan", "url": "/bahan-pakan", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Riwayat formulasi", "short_name": "Riwayat", "url": "/formulasi", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

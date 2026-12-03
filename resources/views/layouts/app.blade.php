@@ -1,13 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#12212c">
-    <title>{{ isset($title) ? $title.' · ' : '' }}FeedFormulation</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2312212c'/%3E%3Crect x='10' y='12' width='28' height='7' rx='2' fill='%23f2c230'/%3E%3Crect x='10' y='22' width='18' height='7' rx='2' fill='%2322803f'/%3E%3Crect x='10' y='32' width='10' height='7' rx='2' fill='%2379acd6'/%3E%3C/svg%3E">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.head')
 </head>
 <body class="font-sans">
 @php
@@ -26,9 +20,9 @@
 @endphp
 <div x-data="{ menu: false }" class="min-h-screen pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
     {{-- ================= Bilah atas ================= --}}
-    <header class="sticky top-0 z-30 bg-ink-900 text-white">
-        <div class="mx-auto flex h-16 max-w-[1440px] items-center gap-6 px-4 sm:px-6 lg:h-[70px] lg:px-10">
-            <a href="{{ route('dashboard') }}" class="font-brand text-xl tracking-wide text-sun-400 sm:text-2xl">FEEDFORMULATION</a>
+    <header class="sticky top-0 z-30 bg-ink-900 pt-[env(safe-area-inset-top)] text-white">
+        <div class="mx-auto flex h-14 max-w-[1440px] items-center gap-6 px-4 sm:h-16 sm:px-6 lg:h-[70px] lg:px-10">
+            <a href="{{ route('dashboard') }}" class="font-brand text-lg tracking-wide text-sun-400 sm:text-2xl">FEEDFORMULATION</a>
 
             <nav class="hidden flex-1 items-center gap-1 lg:flex">
                 <a href="{{ route('dashboard') }}" class="{{ $top('dashboard') }}">Dashboard</a>
@@ -66,17 +60,18 @@
                 <div x-show="o" x-transition.origin.top.right x-cloak class="absolute right-0 top-full mt-2 w-60 rounded-xl bg-white p-1.5 text-ink-900 shadow-xl ring-1 ring-ink-900/10">
                     <div class="px-3 py-2"><div class="truncate text-sm font-semibold">{{ $u->name }}</div><div class="truncate text-xs text-ink-600">{{ $u->email }}</div></div>
                     <a href="{{ route('profile.edit') }}" class="nav-menu-link"><x-icon name="user" class="h-4 w-4"/> Profil</a>
+                    <button type="button" @click="o=false; $dispatch('pasang-aplikasi')" class="hide-standalone nav-menu-link w-full"><x-icon name="download" class="h-4 w-4"/> Pasang aplikasi</button>
                     <form method="POST" action="{{ route('logout') }}">@csrf<button class="nav-menu-link w-full"><x-icon name="logout" class="h-4 w-4"/> Keluar</button></form>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+    <main class="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 sm:py-6 lg:px-10 lg:py-8">
         <x-flash/>
         {{ $slot }}
     </main>
-    <footer class="mx-auto max-w-[1440px] px-4 pb-8 text-xs text-ink-400 sm:px-6 lg:px-10">FeedFormulation · Praktikum Manajemen Nutrisi Presisi · Fakultas Peternakan Universitas Brawijaya</footer>
+    <footer class="mx-auto max-w-[1440px] px-4 pb-8 pt-4 text-xs text-ink-400 sm:px-6 lg:px-10">FeedFormulation · Praktikum Manajemen Nutrisi Presisi · Fakultas Peternakan Universitas Brawijaya</footer>
 
     {{-- ================= Navigasi bawah (HP & tablet) ================= --}}
     @php($bawah = fn ($p) => $on($p) ? 'bg-sun-400 text-ink-900' : 'text-ink-700')
@@ -107,8 +102,12 @@
         <div x-show="menu" x-transition.opacity class="absolute inset-0 bg-ink-950/50" @click="menu=false"></div>
         <div x-show="menu" x-transition:enter="transition duration-200" x-transition:enter-start="translate-y-full" x-transition:leave="transition duration-150" x-transition:leave-end="translate-y-full"
              class="absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-3xl bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-            <div class="mx-auto mb-3 h-1.5 w-12 rounded-full bg-ink-100"></div>
-            <div class="grid gap-1">
+            <div class="mx-auto mb-4 h-1.5 w-12 rounded-full bg-ink-100"></div>
+            <div class="mb-3 flex items-center gap-3 rounded-2xl bg-paper p-3">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-leaf-600 font-bold text-white">{{ $inisial }}</span>
+                <div class="min-w-0"><div class="truncate font-semibold">{{ $u->name }}</div><div class="truncate text-xs text-ink-600">{{ $u->email }} · {{ $peran }}</div></div>
+            </div>
+            <div class="grid gap-0.5">
                 @can('lihat data referensi')
                     <a href="{{ route('ternak.index') }}" class="nav-menu-link"><x-icon name="cow" class="h-4 w-4"/> Ternak &amp; kebutuhan</a>
                     <a href="{{ route('referensi.index') }}" class="nav-menu-link"><x-icon name="book" class="h-4 w-4"/> Referensi</a>
@@ -117,11 +116,13 @@
                     <a href="{{ route($rute) }}" class="nav-menu-link"><x-icon :name="$ikon" class="h-4 w-4"/> {{ $label }}</a>
                 @endforeach
                 <a href="{{ route('profile.edit') }}" class="nav-menu-link"><x-icon name="user" class="h-4 w-4"/> Profil</a>
-                <form method="POST" action="{{ route('logout') }}">@csrf<button class="nav-menu-link w-full"><x-icon name="logout" class="h-4 w-4"/> Keluar</button></form>
+                <button type="button" @click="menu=false; $dispatch('pasang-aplikasi')" class="hide-standalone nav-menu-link w-full"><x-icon name="download" class="h-4 w-4"/> Pasang aplikasi</button>
+                <form method="POST" action="{{ route('logout') }}">@csrf<button class="nav-menu-link w-full text-rose-700"><x-icon name="logout" class="h-4 w-4"/> Keluar</button></form>
             </div>
         </div>
     </div>
 </div>
+<x-install-prompt/>
 @stack('scripts')
 </body>
 </html>

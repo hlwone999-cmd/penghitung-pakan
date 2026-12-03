@@ -1,6 +1,6 @@
 <x-app-layout title="Kebutuhan Nutrisi">
-    <div class="mb-6"><a href="{{ route('ternak.show', $fase->ternak) }}" class="link text-sm">← {{ $fase->ternak->nama }}</a>
-        <h1 class="page-title mt-1">Kebutuhan Nutrisi — {{ $fase->nama_fase }}</h1>
+    <div class="mb-6"><a href="{{ route('ternak.show', $fase->ternak) }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-700 hover:text-ink-900"><x-icon name="back" class="h-4 w-4"/> {{ $fase->ternak->nama }}</a>
+        <h1 class="page-title mt-2">Kebutuhan <span class="page-title-accent">{{ $fase->nama_fase }}</span></h1>
         <p class="muted">Basis <b>{{ $fase->ternak->basis_kebutuhan }}</b>. Kosongkan min &amp; maks bila nutrisi tidak dibatasi. Setiap kebutuhan wajib memiliki referensi agar tidak terjadi generalisasi lintas spesies tanpa dasar.</p></div>
     <form method="POST" action="{{ route('kebutuhan.update', $fase) }}" class="card">
         @csrf @method('PUT')

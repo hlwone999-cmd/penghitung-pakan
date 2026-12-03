@@ -23,7 +23,7 @@ $config = [
 <div x-data="workspace({{ Js::from($config) }})" x-cloak>
 
     {{-- ===================== LANGKAH ===================== --}}
-    <div class="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+    <div class="no-scrollbar -mx-4 mb-5 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mb-6 sm:px-0">
         <template x-for="l in langkah" :key="l.no">
             <button type="button" @click="keLangkah(l.no)"
                     :class="l.done ? 'step-done' : (l.no === langkahKini ? 'step-now' : 'step-todo')">
@@ -35,7 +35,7 @@ $config = [
     {{-- ===================== JUDUL ===================== --}}
     <div class="mb-6 flex flex-wrap items-end justify-between gap-5">
         <div class="min-w-0">
-            <h1 class="page-title text-5xl sm:text-6xl lg:text-7xl">
+            <h1 class="page-title text-[2.75rem] sm:text-6xl lg:text-7xl">
                 <span class="block" x-text="ternak?.nama ?? 'Formulasi'"></span>
                 <span class="page-title-accent block" x-text="(fase?.nama_fase ?? '').replace(/\s*\(P3UB\)$/, '')"></span>
             </h1>
@@ -122,8 +122,8 @@ $config = [
                             <button class="btn-ghost btn-sm" @click="pilihSemuaTampil(false)">Lepas tampil</button>
                         </div>
                     </div>
-                    <div class="grid gap-2 sm:grid-cols-3">
-                        <input type="search" class="input" placeholder="Cari bahan…" x-model="cari">
+                    <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                        <input type="search" class="input col-span-2 sm:col-span-1" placeholder="Cari bahan…" x-model="cari">
                         <select class="input" x-model="filterKategori">
                             <option value="">Semua kategori</option>
                             <template x-for="k in kategoriList" :key="k.id"><option :value="k.kode" x-text="k.nama"></option></template>
@@ -133,7 +133,35 @@ $config = [
                             <template x-for="s in sumberList" :key="s"><option :value="s" x-text="s"></option></template>
                         </select>
                     </div>
-                    <div class="max-h-[430px] overflow-auto rounded-xl ring-1 ring-ink-900/10">
+                    {{-- Daftar pilih bahan (HP & tablet kecil) --}}
+                    <div class="-mx-1 max-h-[60vh] space-y-1.5 overflow-y-auto overscroll-contain px-1 md:hidden">
+                        <template x-for="b in katalogTampil" :key="b.id">
+                            <div class="rounded-xl ring-1 transition" :class="isSelected(b.id) ? 'bg-leaf-50 ring-leaf-600/40' : 'bg-white ring-ink-900/10'">
+                                <label class="flex cursor-pointer items-center gap-3 p-2.5">
+                                    <input type="checkbox" class="h-5 w-5 shrink-0 rounded-md" :checked="isSelected(b.id)" @change="toggleBahan(b)">
+                                    <span class="tile h-10 w-10 text-xs" :class="!isSelected(b.id) && '!bg-ink-100 !text-ink-400 !shadow-none'" :style="isSelected(b.id) ? tileStyle(b.id) : ''" x-text="monoBahan(b)"></span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate text-sm font-semibold" x-text="b.nama"></span>
+                                        <span class="block truncate text-xs text-ink-600"><span class="font-mono" x-text="b.kode"></span> · <span x-text="(b.kategori_nama || '').replace(/^Sumber /, '')"></span> · <span x-text="b.basis"></span><span x-show="!b.verif" class="font-semibold text-rose-700"> · belum verif.</span></span>
+                                        <span class="mt-0.5 block font-mono text-[11px] text-ink-600">BK <span x-text="fmt(b.ringkas.BK, 1)"></span> · PK <span x-text="fmt(b.ringkas.PK, 1)"></span></span>
+                                    </span>
+                                    <span class="shrink-0 text-right" x-show="!isSelected(b.id)">
+                                        <span class="block font-mono text-sm font-bold" x-text="fmt(b.harga, 0)"></span>
+                                        <span class="block text-[10px] text-ink-400">Rp/kg</span>
+                                    </span>
+                                </label>
+                                <template x-if="isSelected(b.id)">
+                                    <div class="grid grid-cols-[1.4fr_1fr_1fr] gap-2 px-2.5 pb-2.5">
+                                        <label class="block"><span class="mb-0.5 block text-[10px] font-semibold uppercase tracking-wide text-ink-600">Harga Rp/kg</span><input type="number" inputmode="decimal" min="0" step="any" class="input py-2 text-right font-mono" x-model.number="item(b.id).harga" @change="changed()"></label>
+                                        <label class="block"><span class="mb-0.5 block text-[10px] font-semibold uppercase tracking-wide text-ink-600">Min %</span><input type="number" inputmode="decimal" min="0" max="100" step="any" class="input py-2 text-right font-mono" x-model.number="item(b.id).min" @change="changed()"></label>
+                                        <label class="block"><span class="mb-0.5 block text-[10px] font-semibold uppercase tracking-wide text-ink-600">Maks %</span><input type="number" inputmode="decimal" min="0" max="100" step="any" class="input py-2 text-right font-mono" x-model.number="item(b.id).max" @change="changed()"></label>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        <p x-show="!katalogTampil.length" class="py-6 text-center text-sm text-ink-600">Tidak ada bahan yang cocok.</p>
+                    </div>
+                    <div class="hidden max-h-[430px] overflow-auto rounded-xl ring-1 ring-ink-900/10 md:block">
                         <table class="table-std">
                             <thead class="sticky top-0 z-10"><tr>
                                 <th></th><th>Bahan</th><th class="num">BK</th><th class="num">PK</th><th class="num">EM</th><th class="num">TDN</th>
@@ -145,7 +173,7 @@ $config = [
                                     <td><input type="checkbox" class="h-5 w-5 rounded-md border-ink-900/30 text-ink-900 focus:ring-sun-300" :checked="isSelected(b.id)" @change="toggleBahan(b)"></td>
                                     <td class="min-w-[15rem]">
                                         <div class="flex items-center gap-2.5">
-                                            <span class="tile h-8 w-8 text-[11px]" x-show="isSelected(b.id)" :style="tileStyle(b.id)" x-text="vis(b.id).mono"></span>
+                                            <span class="tile h-8 w-8 text-[11px]" :class="!isSelected(b.id) && '!bg-ink-100 !text-ink-400 !shadow-none'" :style="isSelected(b.id) ? tileStyle(b.id) : ''" x-text="monoBahan(b)"></span>
                                             <div class="min-w-0">
                                                 <div class="font-semibold" x-text="b.nama"></div>
                                                 <div class="text-xs text-ink-600"><span class="font-mono" x-text="b.kode"></span> · <span x-text="b.kategori_nama"></span> · basis <span x-text="b.basis"></span>
@@ -352,7 +380,7 @@ $config = [
         <template x-if="snapshot && trialEval">
             <div>
                 {{-- Ringkasan lengket (HP & tablet) --}}
-                <div class="tex-sun sticky top-16 z-20 -mx-4 mb-5 bg-sun-400 px-4 pb-3 pt-3 shadow-md sm:-mx-6 sm:px-6 lg:hidden">
+                <div class="tex-sun sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 sm:top-[calc(4rem+env(safe-area-inset-top))] -mx-4 mb-5 bg-sun-400 px-4 pb-3 pt-3 shadow-md sm:-mx-6 sm:px-6 lg:hidden">
                     <div class="flex h-7 overflow-hidden rounded-md bg-white/60">
                         <template x-for="s in segTrial" :key="s.id"><div class="tex border-r border-ink-900/70 last:border-r-0" :style="`width:${s.lebar}%;background-color:${s.bg}`"></div></template>
                     </div>

@@ -1,5 +1,5 @@
 <x-app-layout title="Referensi">
-    <div class="mb-6"><a href="{{ route('referensi.index') }}" class="link text-sm">← Kembali</a><h1 class="page-title mt-1">{{ $referensi->exists ? 'Edit Referensi' : 'Tambah Referensi' }}</h1></div>
+    <div class="mb-6"><a href="{{ route('referensi.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-700 hover:text-ink-900"><x-icon name="back" class="h-4 w-4"/> Kembali</a><h1 class="page-title mt-1">{{ $referensi->exists ? 'Edit Referensi' : 'Tambah Referensi' }}</h1></div>
     <form method="POST" action="{{ $referensi->exists ? route('referensi.update', $referensi) : route('referensi.store') }}" class="card card-body max-w-3xl space-y-4">
         @csrf @if ($referensi->exists) @method('PUT') @endif
         <div class="grid gap-3 sm:grid-cols-4">

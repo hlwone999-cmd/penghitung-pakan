@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12212c">
+<title>Offline · FeedFormulation</title>
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:32px 24px calc(32px + env(safe-area-inset-bottom));
+       background:#12212c;color:#fff;font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       background-image:linear-gradient(rgba(0,0,0,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px);background-size:4px 4px}
+  .brand{font-weight:900;letter-spacing:.06em;color:#f2c230;font-size:20px}
+  h1{margin:0;font:900 44px/0.95 Impact,"Arial Narrow Bold",sans-serif;text-transform:uppercase;letter-spacing:.01em}
+  h1 span{color:#f2c230}
+  p{margin:0;max-width:30rem;color:rgba(255,255,255,.75)}
+  .karung{display:flex;height:14px;border-radius:8px;overflow:hidden;max-width:30rem}
+  .karung i{display:block}
+  button{align-self:flex-start;border:0;border-radius:14px;background:#f2c230;color:#12212c;font:700 16px/1 inherit;padding:16px 24px;cursor:pointer}
+</style>
+</head>
+<body>
+  <div class="brand">FEEDFORMULATION</div>
+  <h1>Sedang<br><span>offline.</span></h1>
+  <p>Koneksi internet terputus. Data formulasi, bahan, dan perhitungan disimpan di server, jadi sambungkan kembali internet lalu muat ulang halaman.</p>
+  <div class="karung"><i style="width:45%;background:#22803f"></i><i style="width:15%;background:#f2c230"></i><i style="width:10%;background:#c18631"></i><i style="width:10%;background:#1f5582"></i><i style="width:20%;background:#79acd6"></i></div>
+  <button onclick="location.reload()">Coba lagi</button>
+</body>
+</html>

@@ -14,6 +14,15 @@
     body { @apply bg-paper text-ink-900 antialiased; }
     .tabular { font-variant-numeric: tabular-nums; }
     ::selection { @apply bg-sun-300 text-ink-900; }
+    html { -webkit-tap-highlight-color: transparent; }
+    /* Anak grid/flex berisi tabel lebar tidak boleh melebarkan halaman (penyebab geser samping di HP) */
+    main .grid > * { min-width: 0; }
+    /* Input di HP minimal 16px agar iOS tidak memperbesar layar saat diketik */
+    @media (max-width: 639px) {
+        input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: 16px !important; }
+    }
+    [type=checkbox] { @apply rounded border-ink-900/25 text-ink-900 focus:ring-sun-300; }
+    [type=radio] { @apply border-ink-900/25 text-ink-900 focus:ring-sun-300; }
 }
 
 @layer components {
@@ -88,7 +97,7 @@
     /* Navigasi */
     .nav-top { @apply whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-white/80 transition hover:text-white; }
     .nav-top-active { @apply bg-sun-400 font-semibold text-ink-900 hover:text-ink-900; }
-    .nav-menu-link { @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-ink-800 hover:bg-paper; }
+    .nav-menu-link { @apply flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] lg:rounded-lg lg:py-2 lg:text-sm font-medium text-ink-800 hover:bg-paper; }
     .nav-bottom { @apply flex flex-col items-center gap-1 text-xs font-medium text-ink-700; }
     .nav-bottom-ico { @apply grid h-8 w-14 place-items-center rounded-full transition; }
 
@@ -106,4 +115,35 @@
     .range-ink::-webkit-slider-thumb { @apply -mt-[7px] h-5 w-5 appearance-none rounded-full border-[3px] border-white bg-ink-900 shadow; }
     .range-ink::-moz-range-thumb { @apply h-4 w-4 rounded-full border-[3px] border-white bg-ink-900 shadow; }
     .stepper { @apply grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-ink-900/[0.06] font-mono text-lg font-bold text-ink-900 transition hover:bg-ink-900/10 disabled:opacity-40; }
+}
+
+/* Saat dibuka sebagai aplikasi terpasang (PWA) */
+@media (display-mode: standalone) {
+    .hide-standalone { display: none !important; }
+}
+
+@layer utilities {
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/*
+ * .table-cards — di HP (< 640px) setiap baris tabel tampil sebagai kartu bertumpuk.
+ * Sel diberi data-label="…" (judul kolom); sel .cell-main menjadi judul kartu tanpa label,
+ * sel .cell-hide-sm disembunyikan di HP.
+ */
+@media (max-width: 639px) {
+    .table-cards thead { display: none; }
+    .table-cards, .table-cards tbody, .table-cards tr { display: block; width: 100%; }
+    .table-cards tbody tr { position: relative; padding: 0.875rem 1rem; border-bottom: 1px solid rgb(18 33 44 / 0.07); }
+    .table-cards tbody tr:hover { background: transparent; }
+    .table-cards tbody td { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border: 0; padding: 0.2rem 0; text-align: right; max-width: none; }
+    .table-cards tbody td[data-label]::before { content: attr(data-label); flex-shrink: 0; text-align: left; font-family: theme('fontFamily.sans'); font-size: 11px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: theme('colors.ink.400'); }
+    .table-cards tbody td.cell-main { display: block; padding: 0 0 0.35rem; text-align: left; font-size: 0.95rem; }
+    .table-cards tbody td.cell-check { position: absolute; right: 1rem; top: 0.9rem; width: auto; padding: 0; }
+    .table-cards tbody td.cell-check + td.cell-main { padding-right: 2.25rem; }
+    .table-cards tbody td.cell-block { display: block; text-align: left; }
+    .table-cards tbody td.cell-block[data-label]::before { display: block; margin-bottom: 0.15rem; }
+    .table-cards tbody td.cell-hide-sm, .table-cards tbody td:empty { display: none; }
+    .table-cards tbody td[colspan] { display: block; text-align: center; }
 }

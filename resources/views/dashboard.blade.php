@@ -62,12 +62,12 @@
     <div class="mt-6 card min-w-0">
         <div class="card-body pb-2 flex items-center justify-between"><h2 class="card-title">Formulasi terbaru</h2>@can('lihat riwayat formulasi')<a href="{{ route('formulasi.index') }}" class="link text-sm">Lihat semua →</a>@endcan</div>
         <div class="overflow-x-auto">
-            <table class="table-std">
+            <table class="table-std table-cards">
                 <thead><tr><th>Nama</th><th>Ternak / Fase</th><th>Metode</th><th>Status</th><th class="num">Rp/kg AF</th><th>Tanggal</th></tr></thead>
                 <tbody>
                 @forelse ($terbaru as $f)
-                    <tr><td><a class="link" href="{{ route('formulasi.show', $f) }}">{{ $f->nama }}</a></td><td class="text-xs">{{ $f->snapshot_data['ternak']['nama'] ?? '' }} · {{ $f->snapshot_data['fase']['nama_fase'] ?? '' }}</td>
-                        <td><x-metode-badge :metode="$f->metode"/></td><td><x-status-badge :status="$f->status"/></td><td class="num">{{ $A::rp($f->biaya_per_kg) }}</td><td class="text-xs">{{ $f->created_at->diffForHumans() }}</td></tr>
+                    <tr><td class="cell-main"><a class="link" href="{{ route('formulasi.show', $f) }}">{{ $f->nama }}</a></td><td class="text-xs" data-label="Ternak">{{ $f->snapshot_data['ternak']['nama'] ?? '' }} · {{ $f->snapshot_data['fase']['nama_fase'] ?? '' }}</td>
+                        <td data-label="Metode"><x-metode-badge :metode="$f->metode"/></td><td data-label="Status"><x-status-badge :status="$f->status"/></td><td class="num" data-label="Rp/kg AF">{{ $A::rp($f->biaya_per_kg) }}</td><td class="text-xs" data-label="Dibuat">{{ $f->created_at->diffForHumans() }}</td></tr>
                 @empty
                     <tr><td colspan="6" class="py-8 text-center text-ink-600">Belum ada formulasi. @can('jalankan simulasi')<a href="{{ route('formulasi.workspace') }}" class="link">Mulai sekarang</a>.@endcan</td></tr>
                 @endforelse

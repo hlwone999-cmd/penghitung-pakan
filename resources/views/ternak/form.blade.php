@@ -1,5 +1,5 @@
 <x-app-layout :title="$ternak->exists ? 'Edit Ternak' : 'Tambah Ternak'">
-    <div class="mb-6"><a href="{{ route('ternak.index') }}" class="link text-sm">← Kembali</a><h1 class="page-title mt-1">{{ $ternak->exists ? 'Edit '.$ternak->nama : 'Tambah Jenis Ternak' }}</h1></div>
+    <div class="mb-6"><a href="{{ route('ternak.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-700 hover:text-ink-900"><x-icon name="back" class="h-4 w-4"/> Kembali</a><h1 class="page-title mt-1">{{ $ternak->exists ? 'Edit '.$ternak->nama : 'Tambah Jenis Ternak' }}</h1></div>
     <form method="POST" action="{{ $ternak->exists ? route('ternak.update', $ternak) : route('ternak.store') }}" class="card card-body max-w-2xl space-y-4">
         @csrf @if ($ternak->exists) @method('PUT') @endif
         <div class="grid gap-3 sm:grid-cols-3">

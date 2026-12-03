@@ -1,13 +1,13 @@
 <x-app-layout :title="$bahan->exists ? 'Edit '.$bahan->nama : 'Tambah Bahan'">
-    <div class="mb-6"><a href="{{ $bahan->exists ? route('bahan.show', $bahan) : route('bahan.index') }}" class="link text-sm">← Kembali</a>
-        <h1 class="page-title mt-1">{{ $bahan->exists ? 'Edit '.$bahan->nama : 'Tambah Bahan Pakan' }}</h1></div>
+    <div class="mb-5"><a href="{{ $bahan->exists ? route('bahan.show', $bahan) : route('bahan.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-700 hover:text-ink-900"><x-icon name="back" class="h-4 w-4"/> Kembali</a>
+        <h1 class="page-title mt-2">{!! $bahan->exists ? 'Edit <span class="page-title-accent">'.e($bahan->nama).'</span>' : 'Tambah <span class="page-title-accent">bahan pakan</span>' !!}</h1></div>
     <form method="POST" action="{{ $bahan->exists ? route('bahan.update', $bahan) : route('bahan.store') }}" class="grid gap-6 xl:grid-cols-3">
         @csrf @if ($bahan->exists) @method('PUT') @endif
-        <div class="card card-body space-y-4">
+        <div class="card card-body h-fit space-y-4 xl:sticky xl:top-24">
             <h2 class="card-title">Identitas</h2>
-            <div class="grid grid-cols-3 gap-3">
+            <div class="grid gap-3 sm:grid-cols-3">
                 <div><label class="label">Kode *</label><input name="kode" class="input" value="{{ old('kode', $bahan->kode) }}" required maxlength="30"></div>
-                <div class="col-span-2"><label class="label">Nama *</label><input name="nama" class="input" value="{{ old('nama', $bahan->nama) }}" required></div>
+                <div class="sm:col-span-2"><label class="label">Nama *</label><input name="nama" class="input" value="{{ old('nama', $bahan->nama) }}" required></div>
             </div>
             <div><label class="label">Nama latin</label><input name="nama_latin" class="input" value="{{ old('nama_latin', $bahan->nama_latin) }}"></div>
             <div><label class="label">Kategori *</label><select name="kategori_id" class="input" required>@foreach ($kategori as $k)<option value="{{ $k->id }}" @selected(old('kategori_id', $bahan->kategori_id) == $k->id)>{{ $k->nama }}</option>@endforeach</select></div>
@@ -23,28 +23,36 @@
                 <div><label class="label">Tahun</label><input type="number" name="tahun" class="input" value="{{ old('tahun', $bahan->tahun) }}"></div>
             </div>
             <div><label class="label">Deskripsi</label><textarea name="deskripsi" rows="3" class="input">{{ old('deskripsi', $bahan->deskripsi) }}</textarea></div>
-            <label class="flex items-center gap-2 text-sm"><input type="hidden" name="aktif" value="0"><input type="checkbox" name="aktif" value="1" class="rounded text-leaf-700" @checked(old('aktif', $bahan->aktif ?? true))> Aktif (tampil di workspace)</label>
+            <label class="flex items-center gap-2 text-sm"><input type="hidden" name="aktif" value="0"><input type="checkbox" name="aktif" value="1" class="h-5 w-5" @checked(old('aktif', $bahan->aktif ?? true))> Aktif (tampil di workspace)</label>
         </div>
         <div class="card xl:col-span-2">
             <div class="card-body pb-2"><h2 class="card-title">Kandungan nutrisi</h2><p class="muted">Kosongkan bila data tidak tersedia — <b>jangan diisi 0</b> kecuali bahan memang tidak mengandung nutrisi tersebut. Referensi per nutrisi bila berbeda dari referensi utama.</p></div>
-            <div class="overflow-x-auto">
-                <table class="table-std">
-                    <thead><tr><th>Nutrisi</th><th class="num">Nilai</th><th>Referensi</th><th>Sumber lain</th>@can('verifikasi data')<th>Verifikasi</th>@endcan</tr></thead>
-                    <tbody>
-                    @foreach ($nutrisi as $n)
-                        @php($k = $komposisi->get($n->id))
-                        <tr>
-                            <td><b>{{ $n->kode }}</b> <span class="text-xs text-ink-600">{{ $n->nama }} ({{ $n->satuan }})</span>@if ($n->kode === 'BK') <span class="text-rose-600">*</span>@endif</td>
-                            <td><input type="number" step="any" min="0" name="nutrisi[{{ $n->id }}][nilai]" class="input-sm w-28 text-right" value="{{ old("nutrisi.{$n->id}.nilai", $k?->nilai) }}"></td>
-                            <td><select name="nutrisi[{{ $n->id }}][referensi_id]" class="input-sm w-40"><option value="">(ikut utama)</option>@foreach ($referensi as $r)<option value="{{ $r->id }}" @selected(old("nutrisi.{$n->id}.referensi_id", $k?->referensi_id) == $r->id)>{{ $r->kode }}</option>@endforeach</select></td>
-                            <td><input name="nutrisi[{{ $n->id }}][sumber_ref]" class="input-sm w-40" value="{{ old("nutrisi.{$n->id}.sumber_ref", $k?->sumber_ref) }}"></td>
-                            @can('verifikasi data')<td class="text-center"><input type="hidden" name="nutrisi[{{ $n->id }}][terverifikasi]" value="0"><input type="checkbox" name="nutrisi[{{ $n->id }}][terverifikasi]" value="1" class="rounded text-leaf-700" @checked(old("nutrisi.{$n->id}.terverifikasi", $k?->terverifikasi))></td>@endcan
-                        </tr>
-                    @endforeach
-                    </tbody>
-                </table>
+            <div class="hidden grid-cols-[minmax(0,1fr)_9rem_9rem_10rem_4.5rem] gap-3 bg-ink-900 px-5 py-2.5 text-xs font-semibold text-white sm:grid">
+                <span>Nutrisi</span><span class="text-right">Nilai</span><span>Referensi</span><span>Sumber lain</span>@can('verifikasi data')<span class="text-center">Verif.</span>@endcan
             </div>
-            <div class="card-body flex justify-end gap-2"><a href="{{ url()->previous() }}" class="btn-secondary">Batal</a><button class="btn-primary"><x-icon name="save" class="w-4 h-4"/> Simpan</button></div>
+            <div class="divide-y divide-ink-900/[0.07] border-t border-ink-900/10 sm:border-t-0">
+                @foreach ($nutrisi as $n)
+                    @php($k = $komposisi->get($n->id))
+                    <div class="grid grid-cols-[minmax(0,1fr)_9rem] items-center gap-x-3 gap-y-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_9rem_9rem_10rem_4.5rem] sm:px-5 sm:py-2">
+                        <div class="min-w-0">
+                            <div class="flex items-baseline gap-1.5"><b class="font-mono">{{ $n->kode }}</b>@if ($n->kode === 'BK')<span class="text-rose-600">*</span>@endif<span class="truncate text-xs text-ink-600">{{ $n->nama }}</span></div>
+                        </div>
+                        <label class="relative block">
+                            <span class="sr-only">Nilai {{ $n->nama }}</span>
+                            <input type="number" inputmode="decimal" step="any" min="0" name="nutrisi[{{ $n->id }}][nilai]" class="input py-2 text-right font-mono {{ mb_strlen($n->satuan) > 3 ? 'pr-[4.5rem]' : 'pr-10' }}" value="{{ old("nutrisi.{$n->id}.nilai", $k?->nilai) }}" placeholder="—">
+                            <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-ink-400">{{ $n->satuan }}</span>
+                        </label>
+                        <div class="col-span-2 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2 sm:col-span-3 sm:grid-cols-[9rem_10rem_4.5rem] sm:gap-3">
+                            <select name="nutrisi[{{ $n->id }}][referensi_id]" class="input-sm h-9 w-full font-sans" aria-label="Referensi {{ $n->kode }}"><option value="">Ref. utama</option>@foreach ($referensi as $r)<option value="{{ $r->id }}" @selected(old("nutrisi.{$n->id}.referensi_id", $k?->referensi_id) == $r->id)>{{ $r->kode }}</option>@endforeach</select>
+                            <input name="nutrisi[{{ $n->id }}][sumber_ref]" class="input-sm h-9 w-full font-sans" placeholder="Sumber lain" aria-label="Sumber lain {{ $n->kode }}" value="{{ old("nutrisi.{$n->id}.sumber_ref", $k?->sumber_ref) }}">
+                            @can('verifikasi data')
+                                <label class="flex items-center justify-center gap-1.5 text-xs text-ink-600" title="Terverifikasi"><input type="hidden" name="nutrisi[{{ $n->id }}][terverifikasi]" value="0"><input type="checkbox" name="nutrisi[{{ $n->id }}][terverifikasi]" value="1" class="h-5 w-5" @checked(old("nutrisi.{$n->id}.terverifikasi", $k?->terverifikasi))><span class="sm:hidden">Verif.</span></label>
+                            @endcan
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            <div class="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 grid grid-cols-2 gap-2 rounded-b-2xl border-t border-ink-900/10 bg-white/95 p-3 backdrop-blur sm:flex sm:justify-end sm:p-5 lg:static lg:bg-white"><a href="{{ url()->previous() }}" class="btn-secondary">Batal</a><button class="btn-primary"><x-icon name="save" class="w-4 h-4"/> Simpan</button></div>
         </div>
     </form>
 </x-app-layout>
