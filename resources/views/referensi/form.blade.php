@@ -15,7 +15,7 @@
             <div><label class="label">URL</label><input type="url" name="url" class="input" value="{{ old('url', $referensi->url) }}"></div>
         </div>
         <div><label class="label">Catatan</label><textarea name="catatan" rows="2" class="input">{{ old('catatan', $referensi->catatan) }}</textarea></div>
-        @can('verifikasi data')<label class="flex items-center gap-2 text-sm"><input type="checkbox" name="terverifikasi" value="1" class="rounded text-emerald-700" @checked(old('terverifikasi', $referensi->terverifikasi))> Referensi terverifikasi</label>@endcan
+        @can('verifikasi data')<label class="flex items-center gap-2 text-sm"><input type="checkbox" name="terverifikasi" value="1" class="rounded text-leaf-700" @checked(old('terverifikasi', $referensi->terverifikasi))> Referensi terverifikasi</label>@endcan
         <div class="flex justify-between">
             <button class="btn-primary"><x-icon name="save" class="w-4 h-4"/> Simpan</button>
         </div>

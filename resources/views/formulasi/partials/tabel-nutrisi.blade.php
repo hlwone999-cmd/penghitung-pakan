@@ -5,11 +5,11 @@
     <tbody>
     @foreach ($eval['nutrisi'] as $n)
         <tr>
-            <td><b>{{ $n['kode'] }}</b> <span class="text-xs text-stone-500">{{ $n['nama'] }} ({{ $n['satuan'] }})</span>@unless ($n['lengkap'])<span class="text-amber-600" title="Tidak tersedia: {{ implode(', ', $n['tidak_tersedia']) }}"> *</span>@endunless</td>
+            <td><b>{{ $n['kode'] }}</b> <span class="text-xs text-ink-600">{{ $n['nama'] }} ({{ $n['satuan'] }})</span>@unless ($n['lengkap'])<span class="text-sun-600" title="Tidak tersedia: {{ implode(', ', $n['tidak_tersedia']) }}"> *</span>@endunless</td>
             <td class="num font-semibold">{{ $A::f($n['nilai']) }}</td>
             <td class="num">{{ $A::f($n['nilai_af']) }}</td>
             <td class="num">{{ $A::f($n['nilai_bk']) }}</td>
-            <td class="num text-stone-500">{{ $A::f($n['total']) }} {{ $n['satuan_total'] }}</td>
+            <td class="num text-ink-600">{{ $A::f($n['total']) }} {{ $n['satuan_total'] }}</td>
             <td class="num">{{ $A::f($n['min'], 2) }}</td>
             <td class="num">{{ $A::f($n['max'], 2) }}</td>
             <td>

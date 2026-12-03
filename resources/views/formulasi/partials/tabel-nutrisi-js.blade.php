@@ -7,11 +7,11 @@
         <tbody>
         <template x-for="n in {{ $src }}.nutrisi" :key="n.kode">
             <tr>
-                <td><span class="font-semibold" x-text="n.kode"></span> <span class="text-xs text-stone-500" x-text="n.nama + ' (' + n.satuan + ')'"></span> <span x-show="!n.lengkap" class="text-amber-600" :title="'Tidak tersedia: ' + n.tidak_tersedia.join(', ')">*</span></td>
+                <td><span class="font-semibold" x-text="n.kode"></span> <span class="text-xs text-ink-600" x-text="n.nama + ' (' + n.satuan + ')'"></span> <span x-show="!n.lengkap" class="text-sun-600" :title="'Tidak tersedia: ' + n.tidak_tersedia.join(', ')">*</span></td>
                 <td class="num font-semibold" x-text="fmt(n.nilai)"></td>
                 <td class="num" x-text="fmt(n.nilai_af)"></td>
                 <td class="num" x-text="fmt(n.nilai_bk)"></td>
-                <td class="num text-stone-500" x-text="fmt(n.total) + ' ' + n.satuan_total"></td>
+                <td class="num text-ink-600" x-text="fmt(n.total) + ' ' + n.satuan_total"></td>
                 <td class="num" x-text="fmt(n.min, 2)"></td>
                 <td class="num" x-text="fmt(n.max, 2)"></td>
                 <td>

@@ -10,7 +10,7 @@
 </head>
 <body class="font-sans">
 <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-    <div class="flex items-center gap-3"><x-application-logo class="w-10 h-10"/><span class="text-lg font-bold text-emerald-900">FeedFormulation</span></div>
+    <div class="flex items-center gap-3"><x-application-logo class="w-10 h-10"/><span class="text-lg font-bold text-ink-900">FeedFormulation</span></div>
     <nav class="flex items-center gap-2">
         <a href="{{ route('login') }}" class="btn-secondary">Masuk</a>
         @if (Route::has('register'))<a href="{{ route('register') }}" class="btn-primary">Daftar</a>@endif
@@ -19,8 +19,8 @@
 <section class="mx-auto max-w-6xl px-6 pt-10 pb-16 grid lg:grid-cols-2 gap-12 items-center">
     <div>
         <span class="badge-green">Ruminansia &amp; Non-ruminansia</span>
-        <h1 class="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight text-stone-900 leading-tight">Susun ransum yang <span class="text-emerald-700">memenuhi kebutuhan</span> dengan <span class="text-amber-600">biaya terendah</span>.</h1>
-        <p class="mt-5 text-lg text-stone-600">Optimasi Linear Programming, simulasi Trial &amp; Error real-time, perbandingan hasil, dan laporan yang tertelusur ke referensi ilmiah (NRC, Feedipedia, SNI, Hartadi dkk.).</p>
+        <h1 class="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight text-ink-900 leading-tight">Susun ransum yang <span class="text-leaf-700">memenuhi kebutuhan</span> dengan <span class="text-amber-600">biaya terendah</span>.</h1>
+        <p class="mt-5 text-lg text-ink-600">Optimasi Linear Programming, simulasi Trial &amp; Error real-time, perbandingan hasil, dan laporan yang tertelusur ke referensi ilmiah (NRC, Feedipedia, SNI, Hartadi dkk.).</p>
         <div class="mt-8 flex flex-wrap gap-3">
             <a href="{{ route('login') }}" class="btn-primary text-base px-5 py-3"><x-icon name="play"/> Mulai Formulasi</a>
         </div>
@@ -34,14 +34,14 @@
             ['book', 'Referensi Ilmiah', 'Setiap nilai tertaut sumber & status verifikasi.'],
             ['download', 'PDF & Excel', 'Laporan lengkap dengan grafik dan sitasi.'],
         ] as [$i, $t, $d])
-            <div class="rounded-lg bg-stone-50 p-4">
-                <x-icon :name="$i" class="w-6 h-6 text-emerald-700"/>
-                <div class="mt-2 font-semibold text-stone-900">{{ $t }}</div>
-                <div class="mt-1 text-sm text-stone-500">{{ $d }}</div>
+            <div class="rounded-lg bg-paper p-4">
+                <x-icon :name="$i" class="w-6 h-6 text-leaf-700"/>
+                <div class="mt-2 font-semibold text-ink-900">{{ $t }}</div>
+                <div class="mt-1 text-sm text-ink-600">{{ $d }}</div>
             </div>
         @endforeach
     </div>
 </section>
-<footer class="mx-auto max-w-6xl px-6 py-8 text-sm text-stone-400 border-t border-stone-200">Kelompok 7 · Praktikum Manajemen Nutrisi Presisi · Fakultas Peternakan Universitas Brawijaya</footer>
+<footer class="mx-auto max-w-6xl px-6 py-8 text-sm text-ink-400 border-t border-ink-100">Kelompok 7 · Praktikum Manajemen Nutrisi Presisi · Fakultas Peternakan Universitas Brawijaya</footer>
 </body>
 </html>

@@ -4,24 +4,28 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#12212c">
     <title>FeedFormulation</title>
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="font-sans antialiased">
-<div class="min-h-screen grid lg:grid-cols-2">
-    <div class="hidden lg:flex flex-col justify-between bg-emerald-900 p-12 text-emerald-50">
-        <a href="/" class="flex items-center gap-3"><x-application-logo class="w-11 h-11"/><span class="text-xl font-bold">FeedFormulation</span></a>
-        <div>
-            <h1 class="text-4xl font-bold leading-tight text-white">Formulasi ransum presisi,<br>biaya minimum.</h1>
-            <p class="mt-4 max-w-md text-emerald-100/80">Linear Programming dan Trial &amp; Error interaktif dalam satu workspace — lengkap dengan referensi ilmiah, snapshot data, dan laporan PDF/Excel.</p>
+<div class="grid min-h-screen lg:grid-cols-2">
+    <div class="relative hidden flex-col justify-between overflow-hidden bg-ink-900 p-12 text-white lg:flex">
+        <a href="/" class="font-brand text-2xl tracking-wide text-sun-400">FEEDFORMULATION</a>
+        <div class="relative z-10">
+            <h1 class="font-display text-7xl uppercase leading-[0.92]">Ransum presisi,<br><span class="text-sun-400">biaya minimum.</span></h1>
+            <p class="mt-5 max-w-md text-white/70">Linear Programming dan Trial &amp; Error interaktif dalam satu workspace — lengkap dengan referensi ilmiah, snapshot data, dan laporan PDF/Excel.</p>
         </div>
-        <p class="text-xs text-emerald-200/60">Kelompok 7 · Praktikum Manajemen Nutrisi Presisi · Fakultas Peternakan UB</p>
+        {{-- "Isi karung" dekoratif --}}
+        <div class="relative z-10 flex h-16 overflow-hidden rounded-xl">
+            <div class="tex w-[45%] bg-leaf-600"></div><div class="tex w-[15%] bg-sun-400"></div><div class="tex w-[10%] bg-clay-500"></div>
+            <div class="tex w-[6%] bg-sun-200"></div><div class="tex w-[10%] bg-sea-700"></div><div class="tex w-[12%] bg-sea-400"></div><div class="tex w-[2%] bg-ink-200"></div>
+        </div>
+        <p class="relative z-10 text-xs text-white/50">Kelompok 7 · Praktikum Manajemen Nutrisi Presisi · Fakultas Peternakan UB</p>
     </div>
-    <div class="flex flex-col items-center justify-center px-6 py-12 bg-stone-50">
-        <a href="/" class="lg:hidden mb-6 flex items-center gap-2"><x-application-logo class="w-10 h-10"/><span class="text-lg font-bold text-emerald-900">FeedFormulation</span></a>
-        <div class="w-full max-w-md card card-body">
+    <div class="flex flex-col items-center justify-center bg-paper px-5 py-12">
+        <a href="/" class="mb-8 font-brand text-2xl tracking-wide text-ink-900 lg:hidden">FEED<span class="text-leaf-700">FORMULATION</span></a>
+        <div class="card card-body w-full max-w-md sm:p-8">
             {{ $slot }}
         </div>
     </div>

@@ -26,7 +26,7 @@
                     </div>
                 </div>
                 @can('kelola data master')
-                    <form x-show="edit" x-cloak method="POST" action="{{ route('fase.update', $f) }}" class="mx-5 mb-4 grid gap-2 rounded-lg bg-stone-50 p-3 sm:grid-cols-5">@csrf @method('PUT')
+                    <form x-show="edit" x-cloak method="POST" action="{{ route('fase.update', $f) }}" class="mx-5 mb-4 grid gap-2 rounded-lg bg-paper p-3 sm:grid-cols-5">@csrf @method('PUT')
                         <input name="nama_fase" class="input sm:col-span-2" value="{{ $f->nama_fase }}" required>
                         <input name="keterangan" class="input" value="{{ $f->keterangan }}" placeholder="Keterangan">
                         <input type="number" step="any" name="konsumsi_bk_kg" class="input" value="{{ $f->konsumsi_bk_kg }}" placeholder="Konsumsi BK kg">
@@ -38,18 +38,18 @@
                         <thead><tr><th>Nutrisi</th><th class="num">Minimum</th><th class="num">Maksimum</th><th>Sumber</th><th>Status</th></tr></thead>
                         <tbody>
                         @forelse ($f->kebutuhan->sortBy(fn ($k) => $k->nutrisi?->urutan) as $k)
-                            <tr><td><b>{{ $k->nutrisi?->kode }}</b> <span class="text-xs text-stone-500">{{ $k->nutrisi?->nama }} ({{ $k->nutrisi?->satuan }})</span></td>
+                            <tr><td><b>{{ $k->nutrisi?->kode }}</b> <span class="text-xs text-ink-600">{{ $k->nutrisi?->nama }} ({{ $k->nutrisi?->satuan }})</span></td>
                                 <td class="num">{{ $A::f($k->min_nilai, 2) }}</td><td class="num">{{ $A::f($k->max_nilai, 2) }}</td>
                                 <td class="text-xs">{{ $k->referensi?->kode ?? $k->sumber }}</td><td><x-verif-badge :ok="$k->terverifikasi"/></td></tr>
                         @empty
-                            <tr><td colspan="5" class="py-6 text-center text-stone-500">Belum ada kebutuhan nutrisi.</td></tr>
+                            <tr><td colspan="5" class="py-6 text-center text-ink-600">Belum ada kebutuhan nutrisi.</td></tr>
                         @endforelse
                         </tbody>
                     </table>
                 </div>
             </div>
         @empty
-            <div class="card card-body text-center text-stone-500">Belum ada fase produksi.</div>
+            <div class="card card-body text-center text-ink-600">Belum ada fase produksi.</div>
         @endforelse
 
         @can('kelola data master')

@@ -1,51 +1,109 @@
+@import '@fontsource/anton/400.css';
+@import '@fontsource/archivo-black/400.css';
+@import '@fontsource-variable/instrument-sans/index.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/700.css';
+@import '@fontsource/jetbrains-mono/800.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
     [x-cloak] { display: none !important; }
-    body { @apply bg-stone-50 text-stone-800 antialiased; }
+    body { @apply bg-paper text-ink-900 antialiased; }
     .tabular { font-variant-numeric: tabular-nums; }
+    ::selection { @apply bg-sun-300 text-ink-900; }
 }
 
 @layer components {
-    .card { @apply bg-white rounded-xl border border-stone-200 shadow-sm; }
+    /* ---------- Tipografi ---------- */
+    .page-title { @apply font-display text-4xl uppercase leading-[0.95] tracking-tight text-ink-900 sm:text-5xl; }
+    .page-title-accent { @apply text-leaf-700; }
+    .section-title { @apply font-display text-2xl uppercase leading-none tracking-tight text-ink-900; }
+    .card-title { @apply font-display text-xl uppercase leading-tight tracking-wide text-ink-900; }
+    .muted { @apply text-sm text-ink-600; }
+    .mono { @apply font-mono font-bold tabular-nums; }
+    .eyebrow { @apply font-display text-lg uppercase tracking-wide text-ink-900; }
+
+    /* ---------- Permukaan ---------- */
+    .card { @apply rounded-2xl bg-white shadow-[0_1px_2px_rgba(18,33,44,0.06)] ring-1 ring-ink-900/5; }
     .card-body { @apply p-5; }
-    .card-title { @apply text-base font-semibold text-stone-900; }
-    .page-title { @apply text-2xl font-bold tracking-tight text-stone-900; }
-    .muted { @apply text-sm text-stone-500; }
+    .card-dark { @apply rounded-2xl bg-ink-900 text-white; }
+    .panel-sun { @apply rounded-3xl bg-sun-400 p-4 sm:p-5; background-image: linear-gradient(rgba(160,110,0,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(160,110,0,.10) 1px, transparent 1px); background-size: 5px 5px; }
 
-    .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap; }
-    .btn-primary { @apply btn bg-emerald-700 text-white hover:bg-emerald-800 focus:ring-emerald-500; }
-    .btn-secondary { @apply btn bg-white text-stone-700 border border-stone-300 hover:bg-stone-50 focus:ring-stone-400; }
-    .btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500; }
-    .btn-amber { @apply btn bg-amber-500 text-stone-900 hover:bg-amber-400 focus:ring-amber-400; }
-    .btn-sm { @apply px-2.5 py-1.5 text-xs; }
-    .link { @apply text-emerald-700 font-medium hover:underline; }
+    /* Tekstur kisi halus seperti karung/anyaman pada desain */
+    .tex { background-image: linear-gradient(rgba(255,255,255,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.14) 1px, transparent 1px); background-size: 4px 4px; }
+    .tex-dark { background-image: linear-gradient(rgba(0,0,0,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.07) 1px, transparent 1px); background-size: 4px 4px; }
+    .tex-sun { background-image: linear-gradient(rgba(160,110,0,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(160,110,0,.10) 1px, transparent 1px); background-size: 5px 5px; }
 
-    .label { @apply block text-sm font-medium text-stone-700 mb-1; }
-    .input { @apply block w-full rounded-lg border-stone-300 text-sm shadow-sm focus:border-emerald-600 focus:ring-emerald-600; }
-    .input-sm { @apply rounded-md border-stone-300 text-xs py-1 px-2 shadow-sm focus:border-emerald-600 focus:ring-emerald-600; }
-    .error { @apply mt-1 text-xs text-rose-600; }
+    /* ---------- Tombol ---------- */
+    .btn { @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-sun-300 disabled:cursor-not-allowed disabled:opacity-50; }
+    .btn-primary { @apply btn bg-ink-900 text-white hover:bg-ink-800; }
+    .btn-secondary { @apply btn border-2 border-ink-900 bg-white text-ink-900 hover:bg-paper; }
+    .btn-ghost { @apply btn bg-ink-900/5 text-ink-900 hover:bg-ink-900/10; }
+    .btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
+    .btn-amber { @apply btn border-2 border-ink-900 bg-sun-400 text-ink-900 hover:bg-sun-300; }
+    .btn-sm { @apply rounded-lg px-3 py-1.5 text-xs; }
+    .btn-lg { @apply px-6 py-3.5 text-base; }
+    .link { @apply font-semibold text-leaf-700 underline-offset-2 hover:underline; }
 
-    .badge { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap; }
-    .badge-green { @apply badge bg-emerald-100 text-emerald-800; }
+    /* ---------- Form ---------- */
+    .label { @apply mb-1 block text-sm font-semibold text-ink-800; }
+    .input { @apply block w-full rounded-xl border-ink-900/15 bg-white text-sm shadow-none focus:border-ink-900 focus:ring-2 focus:ring-sun-300; }
+    .input-sm { @apply rounded-lg border-ink-900/15 px-2 py-1 font-mono text-xs focus:border-ink-900 focus:ring-2 focus:ring-sun-300; }
+    .error { @apply mt-1 text-xs font-medium text-rose-700; }
+
+    /* ---------- Lencana ---------- */
+    .badge { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+    .badge-green { @apply badge bg-leaf-100 text-leaf-800; }
     .badge-red { @apply badge bg-rose-100 text-rose-800; }
-    .badge-amber { @apply badge bg-amber-100 text-amber-800; }
-    .badge-blue { @apply badge bg-sky-100 text-sky-800; }
-    .badge-gray { @apply badge bg-stone-100 text-stone-700; }
+    .badge-amber { @apply badge bg-sun-300 text-ink-900; }
+    .badge-blue { @apply badge bg-sea-300/40 text-sea-700; }
+    .badge-gray { @apply badge bg-ink-900/[0.06] text-ink-700; }
     .badge-violet { @apply badge bg-violet-100 text-violet-800; }
+    .badge-dark { @apply badge rounded-md bg-ink-900 font-mono text-white; }
+    .chip { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold; }
 
+    /* Langkah alur kerja */
+    .step { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-semibold transition; }
+    .step-done { @apply step bg-leaf-100 text-leaf-800 hover:bg-leaf-200; }
+    .step-now { @apply step bg-ink-900 text-white; }
+    .step-todo { @apply step bg-ink-900/[0.06] text-ink-400 hover:text-ink-700; }
+
+    /* ---------- Tabel ---------- */
     .table-std { @apply min-w-full text-sm; }
-    .table-std thead th { @apply bg-stone-50 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-stone-500 border-b border-stone-200 whitespace-nowrap; }
-    .table-std tbody td { @apply px-3 py-2 border-b border-stone-100 align-top; }
-    .table-std tbody tr:hover { @apply bg-stone-50/70; }
-    .num { @apply text-right tabular-nums whitespace-nowrap; }
+    .table-std thead th { @apply whitespace-nowrap bg-ink-900 px-3 py-2.5 text-left text-xs font-semibold text-white; }
+    .table-std tbody td { @apply border-b border-ink-900/[0.07] px-3 py-2.5 align-top; }
+    .table-std tbody tr:hover { @apply bg-sun-50/70; }
+    .table-light thead th { @apply bg-transparent text-ink-600 border-b border-ink-900/10 font-medium; }
+    .num { @apply whitespace-nowrap text-right font-mono tabular-nums; }
 
-    .tab { @apply px-4 py-2 text-sm font-semibold rounded-lg text-stone-600 hover:bg-stone-100 whitespace-nowrap; }
-    .tab-active { @apply bg-emerald-700 text-white hover:bg-emerald-700; }
+    /* Kontrol segmen (tab metode) */
+    .seg { @apply inline-flex overflow-hidden rounded-xl border-2 border-ink-900 bg-white; }
+    .tab { @apply whitespace-nowrap px-4 py-2.5 text-sm font-semibold text-ink-900 transition hover:bg-paper sm:px-5; }
+    .tab + .tab { @apply border-l-2 border-ink-900; }
+    .tab-active { @apply bg-ink-900 text-sun-400 hover:bg-ink-900; }
 
-    .side-link { @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-emerald-50/80 hover:bg-white/10 hover:text-white; }
-    .side-link-active { @apply bg-white/15 text-white; }
-    .side-head { @apply px-3 pt-5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-200/60; }
+    /* Navigasi */
+    .nav-top { @apply whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-white/80 transition hover:text-white; }
+    .nav-top-active { @apply bg-sun-400 font-semibold text-ink-900 hover:text-ink-900; }
+    .nav-menu-link { @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-ink-800 hover:bg-paper; }
+    .nav-bottom { @apply flex flex-col items-center gap-1 text-xs font-medium text-ink-700; }
+    .nav-bottom-ico { @apply grid h-8 w-14 place-items-center rounded-full transition; }
+
+    /* Garis titik pemandu (label ransum) */
+    .leader { @apply mx-2 mb-1 flex-1 border-b-2 border-dotted border-ink-900/25; }
+
+    /* Monogram bahan */
+    .tile { background-image: linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px); background-size: 4px 4px; @apply grid shrink-0 place-items-center rounded-lg font-mono text-sm font-extrabold text-white shadow-inner; }
+
+    /* Slider komposisi */
+    .range-ink { @apply h-6 w-full cursor-pointer appearance-none bg-transparent disabled:cursor-not-allowed disabled:opacity-50; }
+    .range-ink::-webkit-slider-runnable-track { @apply h-1.5 rounded-full; background: linear-gradient(to right, #12212c var(--p, 0%), #e4e9eb var(--p, 0%)); }
+    .range-ink::-moz-range-track { @apply h-1.5 rounded-full bg-ink-100; }
+    .range-ink::-moz-range-progress { @apply h-1.5 rounded-full bg-ink-900; }
+    .range-ink::-webkit-slider-thumb { @apply -mt-[7px] h-5 w-5 appearance-none rounded-full border-[3px] border-white bg-ink-900 shadow; }
+    .range-ink::-moz-range-thumb { @apply h-4 w-4 rounded-full border-[3px] border-white bg-ink-900 shadow; }
+    .stepper { @apply grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-ink-900/[0.06] font-mono text-lg font-bold text-ink-900 transition hover:bg-ink-900/10 disabled:opacity-40; }
 }

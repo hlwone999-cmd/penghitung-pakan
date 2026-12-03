@@ -11,11 +11,11 @@
                 @foreach ($nutrisi as $n)
                     @php($k = $kebutuhan->get($n->id))
                     <tr>
-                        <td><b>{{ $n->kode }}</b> <span class="text-xs text-stone-500">{{ $n->nama }} ({{ $n->satuan }})</span></td>
+                        <td><b>{{ $n->kode }}</b> <span class="text-xs text-ink-600">{{ $n->nama }} ({{ $n->satuan }})</span></td>
                         <td class="num"><input type="number" step="any" min="0" name="kebutuhan[{{ $n->id }}][min]" value="{{ old("kebutuhan.{$n->id}.min", $k?->min_nilai) }}" class="input-sm w-28 text-right"></td>
                         <td class="num"><input type="number" step="any" min="0" name="kebutuhan[{{ $n->id }}][max]" value="{{ old("kebutuhan.{$n->id}.max", $k?->max_nilai) }}" class="input-sm w-28 text-right"></td>
                         <td><select name="kebutuhan[{{ $n->id }}][referensi_id]" class="input-sm w-48"><option value="">—</option>@foreach ($referensi as $r)<option value="{{ $r->id }}" @selected(old("kebutuhan.{$n->id}.referensi_id", $k?->referensi_id) == $r->id)>{{ $r->kode }}</option>@endforeach</select></td>
-                        @can('verifikasi data')<td class="text-center"><input type="hidden" name="kebutuhan[{{ $n->id }}][terverifikasi]" value="0"><input type="checkbox" name="kebutuhan[{{ $n->id }}][terverifikasi]" value="1" class="rounded text-emerald-700" @checked(old("kebutuhan.{$n->id}.terverifikasi", $k?->terverifikasi))></td>@endcan
+                        @can('verifikasi data')<td class="text-center"><input type="hidden" name="kebutuhan[{{ $n->id }}][terverifikasi]" value="0"><input type="checkbox" name="kebutuhan[{{ $n->id }}][terverifikasi]" value="1" class="rounded text-leaf-700" @checked(old("kebutuhan.{$n->id}.terverifikasi", $k?->terverifikasi))></td>@endcan
                     </tr>
                 @endforeach
                 </tbody>

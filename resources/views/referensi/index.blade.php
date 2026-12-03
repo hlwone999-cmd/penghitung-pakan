@@ -13,7 +13,7 @@
                     <td class="font-mono text-xs font-semibold">{{ $r->kode }}</td>
                     <td class="max-w-2xl">{{ $r->penulis }} ({{ $r->tahun ?? 's.a.' }}). <i>{{ $r->judul }}</i>. {{ $r->penerbit }}
                         @if ($r->doi)<a href="https://doi.org/{{ $r->doi }}" class="link" target="_blank" rel="noopener">DOI: {{ $r->doi }}</a>@elseif ($r->url)<a href="{{ $r->url }}" class="link" target="_blank" rel="noopener">{{ $r->url }}</a>@endif
-                        @if ($r->catatan)<div class="text-xs text-amber-700 mt-1">{{ $r->catatan }}</div>@endif</td>
+                        @if ($r->catatan)<div class="text-xs text-sun-600 mt-1">{{ $r->catatan }}</div>@endif</td>
                     <td><span class="badge-gray">{{ \App\Models\Referensi::JENIS[$r->jenis] ?? $r->jenis }}</span></td>
                     <td class="num">{{ $r->bahan_count }}</td>
                     <td><x-verif-badge :ok="$r->terverifikasi"/></td>

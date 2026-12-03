@@ -7,8 +7,8 @@
                 <div class="mt-3 space-y-2">
                     @foreach ($permissions as $p)
                         <label class="flex items-start gap-2 text-sm">
-                            <input type="checkbox" name="permissions[]" value="{{ $p->name }}" class="mt-0.5 rounded text-emerald-700" @checked($role->permissions->contains('name', $p->name))>
-                            <span><span class="font-medium">{{ $p->name }}</span><span class="block text-xs text-stone-500">{{ $deskripsi[$p->name] ?? '' }}</span></span>
+                            <input type="checkbox" name="permissions[]" value="{{ $p->name }}" class="mt-0.5 rounded text-leaf-700" @checked($role->permissions->contains('name', $p->name))>
+                            <span><span class="font-medium">{{ $p->name }}</span><span class="block text-xs text-ink-600">{{ $deskripsi[$p->name] ?? '' }}</span></span>
                         </label>
                     @endforeach
                 </div>
@@ -19,7 +19,7 @@
             <h2 class="card-title">Buat peran kustom</h2>
             <div class="mt-3"><label class="label">Nama peran</label><input name="name" class="input" placeholder="mis. asisten_praktikum" required></div>
             <div class="mt-3 space-y-2">
-                @foreach ($permissions as $p)<label class="flex items-center gap-2 text-sm"><input type="checkbox" name="permissions[]" value="{{ $p->name }}" class="rounded text-emerald-700"> {{ $p->name }}</label>@endforeach
+                @foreach ($permissions as $p)<label class="flex items-center gap-2 text-sm"><input type="checkbox" name="permissions[]" value="{{ $p->name }}" class="rounded text-leaf-700"> {{ $p->name }}</label>@endforeach
             </div>
             <div class="mt-4"><button class="btn-primary btn-sm"><x-icon name="plus" class="w-4 h-4"/> Buat peran</button></div>
         </form>

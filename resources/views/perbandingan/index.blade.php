@@ -8,12 +8,12 @@
                     <thead class="sticky top-0"><tr><th></th><th>Formulasi</th><th>Ternak / Fase</th><th>Metode</th><th class="num">Rp/kg AF</th><th>Status</th></tr></thead>
                     <tbody>
                     @forelse ($formulasi as $f)
-                        <tr><td><input type="checkbox" name="ids[]" value="{{ $f->id }}" class="rounded text-emerald-700" @change="n += $event.target.checked ? 1 : -1"></td>
-                            <td><a class="link" href="{{ route('formulasi.show', $f) }}">{{ $f->nama }}</a><div class="text-xs text-stone-500">{{ $f->created_at->format('d/m/Y H:i') }} · {{ $f->user?->name }}</div></td>
+                        <tr><td><input type="checkbox" name="ids[]" value="{{ $f->id }}" class="rounded text-leaf-700" @change="n += $event.target.checked ? 1 : -1"></td>
+                            <td><a class="link" href="{{ route('formulasi.show', $f) }}">{{ $f->nama }}</a><div class="text-xs text-ink-600">{{ $f->created_at->format('d/m/Y H:i') }} · {{ $f->user?->name }}</div></td>
                             <td class="text-xs">{{ $f->snapshot_data['ternak']['nama'] ?? '' }}<br>{{ $f->snapshot_data['fase']['nama_fase'] ?? '' }}</td>
                             <td><x-metode-badge :metode="$f->metode"/></td><td class="num">{{ \App\Support\Angka::rp($f->biaya_per_kg) }}</td><td><x-status-badge :status="$f->status"/></td></tr>
                     @empty
-                        <tr><td colspan="6" class="py-10 text-center text-stone-500">Belum ada formulasi tersimpan.</td></tr>
+                        <tr><td colspan="6" class="py-10 text-center text-ink-600">Belum ada formulasi tersimpan.</td></tr>
                     @endforelse
                     </tbody>
                 </table>
@@ -21,11 +21,11 @@
         </form>
         <div class="card card-body">
             <h2 class="card-title">Grup perbandingan tersimpan</h2>
-            <ul class="mt-3 divide-y divide-stone-100">
+            <ul class="mt-3 divide-y divide-ink-100">
                 @forelse ($tersimpan as $p)
-                    <li class="flex items-center justify-between py-2 text-sm"><a class="link" href="{{ route('perbandingan.show', $p) }}">{{ $p->nama }}</a><span class="text-xs text-stone-500">{{ count($p->formulasi_ids) }} formulasi</span></li>
+                    <li class="flex items-center justify-between py-2 text-sm"><a class="link" href="{{ route('perbandingan.show', $p) }}">{{ $p->nama }}</a><span class="text-xs text-ink-600">{{ count($p->formulasi_ids) }} formulasi</span></li>
                 @empty
-                    <li class="py-2 text-sm text-stone-500">Belum ada.</li>
+                    <li class="py-2 text-sm text-ink-600">Belum ada.</li>
                 @endforelse
             </ul>
         </div>

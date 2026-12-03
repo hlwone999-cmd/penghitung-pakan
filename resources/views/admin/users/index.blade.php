@@ -9,7 +9,7 @@
                     <tbody>
                     @foreach ($users as $u)
                         <tr x-data="{ e: false }">
-                            <td><div class="font-medium">{{ $u->name }}</div><div class="text-xs text-stone-500">{{ $u->email }}</div>
+                            <td><div class="font-medium">{{ $u->name }}</div><div class="text-xs text-ink-600">{{ $u->email }}</div>
                                 <form x-show="e" x-cloak method="POST" action="{{ route('admin.users.update', $u) }}" class="mt-2 grid gap-2 sm:grid-cols-2">@csrf @method('PUT')
                                     <input name="name" class="input-sm" value="{{ $u->name }}" required><input name="email" type="email" class="input-sm" value="{{ $u->email }}" required>
                                     <select name="role" class="input-sm">@foreach ($roles as $r)<option value="{{ $r->name }}" @selected($u->hasRole($r->name))>{{ $r->name }}</option>@endforeach</select>

@@ -8,7 +8,7 @@ $diff = function ($v, $b, $d = 2, $inverse = false) use ($A) {
     if ($v === null || $b === null) return '';
     $x = round($v - $b, 4);
     if (abs($x) < 1e-4) return '';
-    $cls = (($x > 0) !== $inverse) ? 'text-rose-600' : 'text-emerald-700';
+    $cls = (($x > 0) !== $inverse) ? 'text-rose-600' : 'text-leaf-700';
     return '<div class="text-xs '.$cls.'">'.($x > 0 ? '+' : '').$A::f($x, $d).'</div>';
 };
 $chart = [
@@ -31,7 +31,7 @@ $chart['biaya'] = $items->map(fn ($f) => ['label' => '#'.$f->id, 'v' => $eb($f)[
         @endif
     </div>
     @if ($campuranTernak)
-        <div class="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">Formulasi yang dibandingkan berasal dari ternak/fase berbeda — kebutuhan nutrisinya tidak sama, tafsirkan dengan hati-hati.</div>
+        <div class="mb-4 rounded-xl bg-sun-100 px-4 py-3 text-sm text-ink-900 ring-1 ring-sun-300">Formulasi yang dibandingkan berasal dari ternak/fase berbeda — kebutuhan nutrisinya tidak sama, tafsirkan dengan hati-hati.</div>
     @endif
     <div class="card overflow-x-auto mb-6">
         <table class="table-std">
@@ -40,20 +40,20 @@ $chart['biaya'] = $items->map(fn ($f) => ['label' => '#'.$f->id, 'v' => $eb($f)[
             <tr><td>Metode</td>@foreach ($items as $f)<td class="num"><x-metode-badge :metode="$f->metode"/></td>@endforeach</tr>
             <tr><td>Status</td>@foreach ($items as $f)<td class="num"><x-status-badge :status="$f->status"/></td>@endforeach</tr>
             <tr><td>Ternak / fase</td>@foreach ($items as $f)<td class="num text-xs">{{ $f->snapshot_data['ternak']['nama'] }}<br>{{ $f->snapshot_data['fase']['nama_fase'] }}</td>@endforeach</tr>
-            <tr class="bg-emerald-50/50 font-semibold"><td>Biaya / kg AF</td>@foreach ($items as $f)<td class="num">{{ $A::rp($eb($f)['biaya']['per_kg_af']) }}{!! $loop->first ? '' : $diff($eb($f)['biaya']['per_kg_af'], $eb($base)['biaya']['per_kg_af']) !!}</td>@endforeach</tr>
+            <tr class="bg-leaf-50/50 font-semibold"><td>Biaya / kg AF</td>@foreach ($items as $f)<td class="num">{{ $A::rp($eb($f)['biaya']['per_kg_af']) }}{!! $loop->first ? '' : $diff($eb($f)['biaya']['per_kg_af'], $eb($base)['biaya']['per_kg_af']) !!}</td>@endforeach</tr>
             <tr><td>Biaya / kg BK</td>@foreach ($items as $f)<td class="num">{{ $A::rp($eb($f)['biaya']['per_kg_bk']) }}{!! $loop->first ? '' : $diff($eb($f)['biaya']['per_kg_bk'], $eb($base)['biaya']['per_kg_bk']) !!}</td>@endforeach</tr>
             <tr><td>BK ransum (%)</td>@foreach ($items as $f)<td class="num">{{ $A::f($eb($f)['bk_ransum']) }}</td>@endforeach</tr>
-            <tr><td colspan="99" class="bg-stone-100 text-xs font-semibold uppercase text-stone-500">Komposisi (% basis kebutuhan)</td></tr>
+            <tr><td colspan="99" class="bg-ink-100 text-xs font-semibold uppercase text-ink-600">Komposisi (% basis kebutuhan)</td></tr>
             @foreach ($bahan as $kode => $nama)
                 <tr><td>{{ $nama }}</td>@foreach ($items as $f)<td class="num">{{ $A::f($persen($f, $kode)) }}{!! $loop->first ? '' : $diff($persen($f, $kode), $persen($base, $kode)) !!}</td>@endforeach</tr>
             @endforeach
-            <tr><td colspan="99" class="bg-stone-100 text-xs font-semibold uppercase text-stone-500">Nutrisi</td></tr>
+            <tr><td colspan="99" class="bg-ink-100 text-xs font-semibold uppercase text-ink-600">Nutrisi</td></tr>
             @foreach ($nutrisi as $kode => $n)
-                <tr><td><b>{{ $kode }}</b> <span class="text-xs text-stone-500">{{ $n['satuan'] }}</span></td>
+                <tr><td><b>{{ $kode }}</b> <span class="text-xs text-ink-600">{{ $n['satuan'] }}</span></td>
                     @foreach ($items as $f)
                         @php($v = $nut($f, $kode))
-                        <td class="num {{ ($v['status'] ?? null) === 'kurang' ? 'text-rose-600 font-semibold' : (($v['status'] ?? null) === 'lebih' ? 'text-amber-600 font-semibold' : '') }}">{{ $A::f($v['nilai'] ?? null) }}
-                            @if ($v && ($v['min'] !== null || $v['max'] !== null))<div class="text-[11px] text-stone-400">{{ $v['min'] !== null ? '≥'.$A::f($v['min'], 2) : '' }} {{ $v['max'] !== null ? '≤'.$A::f($v['max'], 2) : '' }}</div>@endif
+                        <td class="num {{ ($v['status'] ?? null) === 'kurang' ? 'text-rose-600 font-semibold' : (($v['status'] ?? null) === 'lebih' ? 'text-sun-600 font-semibold' : '') }}">{{ $A::f($v['nilai'] ?? null) }}
+                            @if ($v && ($v['min'] !== null || $v['max'] !== null))<div class="text-[11px] text-ink-400">{{ $v['min'] !== null ? '≥'.$A::f($v['min'], 2) : '' }} {{ $v['max'] !== null ? '≤'.$A::f($v['max'], 2) : '' }}</div>@endif
                         </td>
                     @endforeach
                 </tr>
@@ -68,7 +68,7 @@ $chart['biaya'] = $items->map(fn ($f) => ['label' => '#'.$f->id, 'v' => $eb($f)[
     @push('scripts')
     <script type="module">
         const c = @json($chart);
-        const pal = ['#047857', '#7c3aed', '#d97706', '#0284c7', '#e11d48', '#57534e'];
+        const pal = ['#12212c', '#f2c230', '#22803f', '#2f7fa8', '#c2603a', '#9aa3aa'];
         new Chart(document.getElementById('cmpNutrisi'), { type: 'bar', data: { labels: c.labels, datasets: c.datasets.map((d, i) => ({ ...d, backgroundColor: pal[i % 6], borderRadius: 3 })) }, options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } });
         new Chart(document.getElementById('cmpBiaya'), { type: 'bar', data: { labels: c.biaya.map(b => b.label), datasets: [{ data: c.biaya.map(b => b.v), backgroundColor: c.biaya.map((_, i) => pal[i % 6]), borderRadius: 4 }] }, options: { maintainAspectRatio: false, plugins: { legend: { display: false } } } });
     </script>

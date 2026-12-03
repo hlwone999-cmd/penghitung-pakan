@@ -1,6 +1,7 @@
 import axios from 'axios';
 import Chart from 'chart.js/auto';
-import { evaluate, nilaiBasis, fmt, rp } from './calculator';
+import { evaluate, nilaiBasis, hargaBasis, fmt, rp } from './calculator';
+import { petaVisual } from './visual';
 
 // Objek Chart.js disimpan di luar state Alpine agar tidak dibungkus proxy reaktif.
 const charts = {};
@@ -13,7 +14,7 @@ function drawFulfillment(key, canvas, evaluasi, label) {
         const ref = n.min ?? n.max;
         return ref ? Math.round((n.nilai / ref) * 1000) / 10 : 0;
     });
-    const colors = rows.map((n) => (n.status === 'ok' ? '#047857' : n.status === 'lebih' ? '#d97706' : '#e11d48'));
+    const colors = rows.map((n) => (n.status === 'ok' ? '#22803f' : n.status === 'lebih' ? '#e0ad14' : '#e11d48'));
     const cfg = {
         type: 'bar',
         data: {
@@ -41,7 +42,7 @@ function drawFulfillment(key, canvas, evaluasi, label) {
 function drawCompare(canvas, kolom) {
     if (!canvas) return;
     const kodes = [...new Set(kolom.flatMap((k) => k.eval.nutrisi.filter((n) => n.min != null || n.max != null).map((n) => n.kode)))];
-    const palette = ['#047857', '#7c3aed', '#d97706', '#0284c7', '#e11d48', '#57534e'];
+    const palette = ['#12212c', '#22803f', '#f2c230', '#2a6699', '#e11d48', '#c98d36'];
     const cfg = {
         type: 'bar',
         data: {
@@ -69,6 +70,7 @@ export default (cfg) => ({
     kategoriList: cfg.kategori,
     katalog: cfg.bahan,
     canSave: cfg.canSave,
+    canExport: cfg.canExport,
     routes: cfg.routes,
     solvers: cfg.solvers,
 
@@ -89,10 +91,11 @@ export default (cfg) => ({
     tab: 'lp',
     solver: 'native',
     lp: { loading: false, hasil: null, error: null },
-    trial: { komposisi: {}, locked: {}, autoBalance: true },
+    trial: { komposisi: {}, locked: {}, autoBalance: true, semua: false },
     serverCheck: null,
     versions: [],
-    save: { open: false, metode: 'LP', nama: '', catatan: '', saving: false, error: null, url: null },
+    save: { open: false, metode: 'LP', nama: '', catatan: '', saving: false, error: null, url: null, id: null },
+    setupOpen: true,
     namaDefault: '',
 
     init() {
@@ -131,6 +134,78 @@ export default (cfg) => ({
     get kelompokFase() {
         const f = this.ternak?.fase?.find((x) => x.id === Number(this.faseId));
         return f?.nama_fase?.endsWith('(P3UB)') ? 'P3UB' : 'umum';
+    },
+    get fase() { return this.ternak?.fase?.find((x) => x.id === Number(this.faseId)); },
+
+    // ---------- identitas visual (desain) ----------
+    get visual() {
+        return petaVisual(this.items.map((i) => {
+            const b = this.bahanById(i.bahan_id);
+            return { id: i.bahan_id, nama: b?.nama ?? '', kategori: b?.kategori };
+        }));
+    },
+    vis(id) { return this.visual[id] ?? { bg: '#9aa3aa', fg: '#fff', mono: '?' }; },
+    tileStyle(id) { const v = this.vis(id); return `background-color:${v.bg};color:${v.fg}`; },
+    /** Segmen "isi karung": bahan berpersen > 0, urut sesuai daftar bahan. */
+    segmen(komposisi) {
+        const total = this.items.reduce((s, i) => s + Number(komposisi?.[i.bahan_id] || 0), 0);
+        const skala = Math.max(100, total);
+        return this.items
+            .map((i) => ({ id: i.bahan_id, nama: this.bahanById(i.bahan_id)?.nama ?? '', persen: Number(komposisi?.[i.bahan_id] || 0), ...this.vis(i.bahan_id) }))
+            .filter((s) => s.persen > 1e-6)
+            .map((s) => ({ ...s, lebar: s.persen / skala * 100 }));
+    },
+    /** Kartu bahan Trial: bila daftar panjang, bahan 0% disembunyikan agar fokus. */
+    get bahanTrial() {
+        const list = this.snapshot?.bahan || [];
+        if (this.trial.semua || list.length <= 12 || this.trialTotal <= 0) return list;
+        return list.filter((b) => this.persen(b.id) > 0 || this.trial.locked[b.id]);
+    },
+    get jumlahTersembunyi() { return (this.snapshot?.bahan?.length || 0) - this.bahanTrial.length; },
+    get segTrial() { return this.segmen(this.trial.komposisi); },
+    get segLp() { return this.segmen(this.lp.hasil?.komposisi); },
+    hargaTampil(b) { return hargaBasis(b, this.snapshot?.basis ?? this.basis); },
+    belumVerif(b) { return Object.values(b?.verifikasi || {}).some((v) => v === false); },
+    geser(id, delta) { this.setPersen(id, Math.round((this.persen(id) + delta) * 10) / 10); },
+    /** Baris "label ransum": hanya nutrisi berkebutuhan, dengan posisi pita syarat & penanda. */
+    labelRows(ev) {
+        return (ev?.nutrisi || []).filter((n) => n.min != null || n.max != null).map((n) => {
+            const v = Number(n.nilai ?? 0);
+            const atas = n.max ?? (n.min ?? 0) * 1.6;
+            const skala = Math.max(atas, v, n.min ?? 0) * 1.2 || 1;
+            const pos = (x) => Math.max(0, Math.min(100, x / skala * 100));
+            return { ...n, kiri: pos(n.min ?? 0), kanan: pos(n.max ?? skala), titik: pos(v) };
+        });
+    },
+    jumlahSyarat(ev) { const r = this.labelRows(ev); return { ok: r.filter((n) => n.status === 'ok').length, total: r.length }; },
+    get kendalaNutrisi() {
+        const ev = this.lp.hasil?.evaluasi;
+        if (!ev) return [];
+        const aktif = new Set((this.lp.hasil.kendala || []).filter((k) => k.aktif && k.jenis !== 'Batas bahan').map((k) => k.kode));
+        return this.labelRows(ev).map((n) => ({
+            ...n,
+            surplus: n.min != null && n.nilai != null ? n.nilai - n.min : null,
+            slack: n.max != null && n.nilai != null ? n.max - n.nilai : null,
+            menentukan: aktif.has(n.kode),
+        }));
+    },
+    get batasBahanAktif() { return (this.lp.hasil?.kendala || []).filter((k) => k.aktif && k.jenis === 'Batas bahan'); },
+    get langkah() {
+        const satu = !!(this.faseId && this.kebutuhan.length);
+        const dua = this.items.length > 0 && !!this.snapshot;
+        const tiga = (this.lp.hasil?.status === 'optimal') || Math.abs(this.trialTotal - 100) < 1e-4;
+        return [
+            { no: 1, label: 'Ternak & fase', done: satu },
+            { no: 2, label: `Pilih ${this.items.length} bahan`, done: dua },
+            { no: 3, label: 'Atur komposisi', done: tiga },
+            { no: 4, label: 'Simpan & ekspor', done: !!this.save.url },
+        ];
+    },
+    get langkahKini() { return this.langkah.find((l) => !l.done)?.no ?? 4; },
+    keLangkah(no) {
+        if (no <= 2) { this.setupOpen = true; this.$nextTick(() => this.$refs['langkah' + no]?.scrollIntoView({ behavior: 'smooth', block: 'start' })); return; }
+        if (no === 4) { this.bukaSimpan(this.tab === 'trial' ? 'TRIAL' : 'LP'); return; }
+        this.$refs.metode?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
     bahanById(id) { return this.katalog.find((b) => b.id === Number(id)); },
     isSelected(id) { return this.items.some((i) => i.bahan_id === id); },
@@ -306,6 +381,7 @@ export default (cfg) => ({
         if (!this.lp.hasil?.komposisi) return;
         this.trial.komposisi = Object.fromEntries(Object.entries(this.lp.hasil.komposisi).map(([k, v]) => [Number(k), Number(v)]));
         this.tab = 'trial';
+        this.$nextTick(() => this.$refs.metode?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     },
     sisaKe(id) { this.setPersenRaw(id, Math.max(0, 100 - (this.trialTotal - this.persen(id)))); },
     setPersenRaw(id, v) { this.trial.komposisi = { ...this.trial.komposisi, [id]: Math.round(v * 1e4) / 1e4 }; },
@@ -387,6 +463,7 @@ export default (cfg) => ({
             const body = { ...this.payload(this.save.metode === 'TRIAL'), metode: this.save.metode, nama: this.save.nama, catatan: this.save.catatan, solver: this.solver };
             const { data } = await axios.post(this.routes.simpan, body);
             this.save.url = data.url;
+            this.save.id = data.id;
         } catch (e) {
             this.save.error = this.errorText(e);
         } finally {

@@ -10,7 +10,7 @@
                     <template x-if="!e"><td>{{ $n->nama }}</td></template>
                     <template x-if="!e"><td>{{ $n->satuan }}</td></template>
                     <template x-if="!e"><td class="num">{{ $n->urutan }}</td></template>
-                    <template x-if="!e"><td class="text-xs text-stone-500">{{ $n->deskripsi }}</td></template>
+                    <template x-if="!e"><td class="text-xs text-ink-600">{{ $n->deskripsi }}</td></template>
                     @can('kelola data master')
                         <template x-if="!e"><td class="whitespace-nowrap"><button class="link text-sm" @click="e=true">Edit</button>
                             @if ($n->kode !== 'BK')<form method="POST" action="{{ route('nutrisi.destroy', $n) }}" class="inline" onsubmit="return confirm('Hapus atribut nutrisi? Semua nilai bahan & kebutuhan untuk atribut ini ikut terhapus.')">@csrf @method('DELETE')<button class="ml-2 text-sm text-rose-600 hover:underline">Hapus</button></form>@endif</td></template>

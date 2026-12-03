@@ -5,12 +5,12 @@
     </div>
     <div class="grid gap-4 md:grid-cols-2">
         @foreach ($ternak as $t)
-            <a href="{{ route('ternak.show', $t) }}" class="card card-body hover:border-emerald-300 transition">
+            <a href="{{ route('ternak.show', $t) }}" class="card card-body hover:border-leaf-200 transition">
                 <div class="flex items-start justify-between gap-2">
                     <div><h2 class="text-lg font-semibold">{{ $t->nama }}</h2><p class="muted">{{ $t->kode }} · {{ $t->jenisLabel() }}</p></div>
                     <span class="badge-blue">basis {{ $t->basis_kebutuhan }}</span>
                 </div>
-                @if ($t->deskripsi)<p class="mt-2 text-sm text-stone-600">{{ $t->deskripsi }}</p>@endif
+                @if ($t->deskripsi)<p class="mt-2 text-sm text-ink-600">{{ $t->deskripsi }}</p>@endif
                 <ul class="mt-3 flex flex-wrap gap-2">@foreach ($t->fase as $f)<li class="badge-gray">{{ $f->nama_fase }} · {{ $f->kebutuhan_count }} kebutuhan</li>@endforeach</ul>
             </a>
         @endforeach

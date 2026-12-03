@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <h2 class="text-xl font-bold text-stone-900 mb-1">Masuk</h2>
+    <h2 class="text-xl font-bold text-ink-900 mb-1">Masuk</h2>
     <p class="muted mb-5">Gunakan akun yang telah terdaftar.</p>
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
@@ -47,7 +47,7 @@
         </div>
     </form>
     @if (app()->environment('local'))
-        <div class="mt-6 rounded-lg bg-stone-50 p-3 text-xs text-stone-600">
+        <div class="mt-6 rounded-lg bg-paper p-3 text-xs text-ink-600">
             <b>Akun demo</b> (password: <code>password</code>):<br>
             admin@feedformulation.test · nutrisionis@feedformulation.test · mahasiswa@feedformulation.test
         </div>
