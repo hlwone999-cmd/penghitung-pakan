@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'accepted' => ':attribute harus diterima.',
+    'alpha_dash' => ':attribute hanya boleh berisi huruf, angka, strip, dan garis bawah.',
+    'array' => ':attribute harus berupa daftar.',
+    'boolean' => ':attribute harus bernilai benar atau salah.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'current_password' => 'Password salah.',
+    'distinct' => ':attribute memiliki nilai duplikat.',
+    'email' => ':attribute harus berupa alamat email yang valid.',
+    'exists' => ':attribute yang dipilih tidak valid.',
+    'gt' => ['numeric' => ':attribute harus lebih besar dari :value.'],
+    'gte' => ['numeric' => ':attribute harus lebih besar atau sama dengan :value.'],
+    'in' => ':attribute yang dipilih tidak valid.',
+    'integer' => ':attribute harus berupa bilangan bulat.',
+    'lowercase' => ':attribute harus huruf kecil.',
+    'max' => ['numeric' => ':attribute tidak boleh lebih dari :max.', 'string' => ':attribute tidak boleh lebih dari :max karakter.', 'array' => ':attribute tidak boleh lebih dari :max item.'],
+    'min' => ['numeric' => ':attribute minimal :min.', 'string' => ':attribute minimal :min karakter.', 'array' => ':attribute minimal :min item.'],
+    'numeric' => ':attribute harus berupa angka.',
+    'required' => ':attribute wajib diisi.',
+    'string' => ':attribute harus berupa teks.',
+    'unique' => ':attribute sudah digunakan.',
+    'url' => ':attribute harus berupa URL yang valid.',
+    'password' => [
+        'letters' => ':attribute harus mengandung huruf.',
+        'mixed' => ':attribute harus mengandung huruf besar dan kecil.',
+        'numbers' => ':attribute harus mengandung angka.',
+        'symbols' => ':attribute harus mengandung simbol.',
+        'uncompromised' => ':attribute pernah bocor di internet, gunakan yang lain.',
+    ],
+    'attributes' => [
+        'name' => 'nama', 'password' => 'password', 'nama' => 'nama', 'kode' => 'kode',
+        'kategori_id' => 'kategori', 'harga_per_kg' => 'harga per kg', 'batas_min_default' => 'batas minimum',
+        'batas_maks_default' => 'batas maksimum', 'fase_id' => 'fase produksi', 'items' => 'bahan pakan',
+        'jumlah_kg' => 'jumlah batch', 'nama_fase' => 'nama fase', 'judul' => 'judul', 'satuan' => 'satuan',
+    ],
+];
